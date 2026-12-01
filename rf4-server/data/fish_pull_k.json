@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "source": "官方 14/14 抓包 29 条 A 级样本反推（开源项目 specs/changes/fish-pull-k-table 与 docs/根据实测包的鱼拉力修改后续建议.md）。公式 pull_N = 体重kg × (K0 + 0.35·ln(体重kg))：同鱼种 3~6 个样本的 K0 落 ±3% 内。",
+  "formula": "pull_N = w_kg * max(1.0, K0 + ln_slope * ln(w_kg))",
+  "ln_slope": 0.35,
+  "fallback_k0": 17.5,
+  "fallback_note": "未测鱼种按官方 14 种中位 17.5 N/kg（均值 17.3）；比旧实现一律回落 c.carp(13.5) 高一个档，海鱼/大鱼不再明显偏软。",
+  "species_k0": {
+    "merlang": 21.1,
+    "b_gill": 20.4,
+    "taran": 18.8,
+    "g_carp": 18.5,
+    "piksha": 18.3,
+    "b_carp": 18.0,
+    "perch": 17.6,
+    "n.pike": 17.3,
+    "din_l_carp": 16.9,
+    "carp": 16.5,
+    "c.roach": 16.4,
+    "crucian": 15.05,
+    "c.carp": 13.7,
+    "s.bream": 13.0
+  },
+  "group_k0": {
+    "salmonid": 18.0,
+    "sturgeon": 17.0,
+    "catfish": 16.0,
+    "flatfish": 16.0
+  },
+  "groups": {
+    "salmonid": [
+      "a_char", "a_grayling", "a_omul", "a_salmon", "a_smelt", "b_omul",
+      "bs_salmon", "chartus_kuoriius", "dr_char", "e_smelt", "gc_smelt",
+      "golets_lev", "k_salmon", "keta", "l_salmon", "lenok_o", "lenok_t",
+      "muksun", "nelma", "nerka", "os_grayling", "peled", "ripus",
+      "riv_brown_trout", "riv_rb_trout", "sevan_trout", "sig", "sig_black",
+      "sig_kuor", "sig_ludoga", "sig_o_l", "sig_ostr", "sig_p", "sig_valaam",
+      "sig_vouksa", "sv_sig", "syb_vendace", "taimen", "vendace", "zs_grayling"
+    ],
+    "sturgeon": [
+      "beluga", "ch_beluga", "kaluga", "l_sturgeon", "osetr_balt", "osetr_ship",
+      "p_sturgeon", "r_sturgeon", "st_sturgeon", "sterlet", "syb_sterlet",
+      "zs_sturgeon"
+    ],
+    "catfish": [
+      "a_catfish", "bullhead_syb", "burbot", "ch_catfish", "fhcatfish",
+      "w_catfish", "w_catfish_a"
+    ],
+    "flatfish": [
+      "halibut_b", "halibut_w", "lh_kambala", "sea_kambala", "turbot"
+    ]
+  }
+}

@@ -1,0 +1,1930 @@
+{
+  "_comment": "自定义物品（轮子部件 + 商店装备/线材）。system_id 会作为客户端物品定义表的 systemId 下发（数据块 1），因此只用 ASCII。price_silver 单位是银币（支持小数，例如 14.95；22/1 下发时再乘 100 转成分）；price_gold 是金币整数，null = 不显示金币价。新增件必须追加在 parts 数组末尾：定义下标按顺序连续分配，插在中间会让后面旧件的下标偏移，玩家已保存的元素会指向错误定义。带 shop 字段的件同时进商店商品目录（数据块 2）、价目表（数据块 3）与渔具店的 22/1 货架。参数键由 tools/build_custom_parts_block.py 映射到目标定义子类的字段：class 3 钓竿 strength_kg/blank_strength_kg、class 11 编织线/尼龙线/氟碳线 strength_kg/length_m/diameter_mm、class 14 转环辅料 strength_kg/pack_qty。class 36 通用杆胚的 strength_kg 不写定义（杆坯定义 DTO 12045 没有强度字段），由服务端在换件下发时写进竿根元素 nlmnpekipjc：竿完好时可换、换后强度按杆胚承重；断杆后整根竿报废，禁止一切维修与换件。",
+  "version": 1,
+  "enabled": true,
+  "parts": [
+    {
+      "system_id": "custom_spool_05_1800",
+      "class": 8,
+      "template": "spool_200058",
+      "display_name": "Custom Spool 0.42mm 1800m",
+      "price_silver": 25000,
+      "price_gold": 250,
+      "params": {
+        "line_code": 39,
+        "capacity_m": 2350.0
+      }
+    },
+    {
+      "system_id": "custom_spool_05_1800_el",
+      "class": 8,
+      "template": "spool_200053",
+      "display_name": "Custom Spool 0.42mm 1800m EL",
+      "price_silver": 25000,
+      "price_gold": 250,
+      "params": {
+        "line_code": 39,
+        "capacity_m": 1800.0
+      }
+    },
+    {
+      "system_id": "custom_spool_28_5000",
+      "class": 8,
+      "template": "spool_200058",
+      "display_name": "Custom Spool 0.42mm 5000m",
+      "price_silver": 70000,
+      "price_gold": 700,
+      "params": {
+        "line_code": 25,
+        "capacity_m": 6527.0
+      }
+    },
+    {
+      "system_id": "custom_spool_28_5000_el",
+      "class": 8,
+      "template": "spool_200053",
+      "display_name": "Custom Spool 0.28mm 5000m EL",
+      "price_silver": 70000,
+      "price_gold": 700,
+      "params": {
+        "line_code": 25,
+        "capacity_m": 5000.0
+      }
+    },
+    {
+      "system_id": "custom_drag_60",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 60kg",
+      "price_silver": 13200,
+      "price_gold": 132,
+      "params": {
+        "max_drag_kg": 60.0
+      }
+    },
+    {
+      "system_id": "custom_drag_100",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 100kg",
+      "price_silver": 22000,
+      "price_gold": 220,
+      "params": {
+        "max_drag_kg": 100.0
+      }
+    },
+    {
+      "system_id": "custom_drag_200",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 200kg",
+      "price_silver": 45200,
+      "price_gold": 452,
+      "params": {
+        "max_drag_kg": 200.0
+      }
+    },
+    {
+      "system_id": "custom_drag_500",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 500kg",
+      "price_silver": 108300,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 500.0
+      }
+    },
+    {
+      "system_id": "custom_gear_180a",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 180kg 5.8:1",
+      "price_silver": 74900,
+      "price_gold": null,
+      "params": {
+        "ratio": 5.8,
+        "max_pull_kg": 180.0
+      }
+    },
+    {
+      "system_id": "custom_gear_180b",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 180kg 4.41:1",
+      "price_silver": 74900,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.41,
+        "max_pull_kg": 180.0
+      }
+    },
+    {
+      "system_id": "custom_gear_430a",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 430kg 5.8:1",
+      "price_silver": 280400,
+      "price_gold": null,
+      "params": {
+        "ratio": 5.8,
+        "max_pull_kg": 430.0
+      }
+    },
+    {
+      "system_id": "custom_gear_430b",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 430kg 4.4:1",
+      "price_silver": 280400,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.4,
+        "max_pull_kg": 430.0
+      }
+    },
+    {
+      "system_id": "custom_gear_830",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 830kg 2.6:1",
+      "price_silver": 508300,
+      "price_gold": null,
+      "params": {
+        "ratio": 2.6,
+        "max_pull_kg": 830.0
+      }
+    },
+    {
+      "system_id": "custom_engine_710",
+      "class": 81,
+      "template": "rengine_1",
+      "display_name": "Custom Engine 710kg 200m/min",
+      "price_silver": 600000,
+      "price_gold": null,
+      "params": {
+        "power_kg": 730.0,
+        "speed_m_per_min": 200.0
+      }
+    },
+    {
+      "system_id": "boatr_10222_850",
+      "class": 3,
+      "template": "boatr_10222_80_100",
+      "display_name": "Poseidon Ultra 80-100",
+      "price_silver": 10000000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 850.0
+      }
+    },
+    {
+      "system_id": "carp_10140_300",
+      "class": 3,
+      "template": "carp_10140_13_4_50",
+      "display_name": "Legacy Ti 13-4.50",
+      "price_silver": 300000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 300.0
+      }
+    },
+    {
+      "system_id": "spin_10158_300",
+      "class": 3,
+      "template": "spin_10158_M100HH",
+      "display_name": "Ultima S-M100HH",
+      "price_silver": 300000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 300.0
+      }
+    },
+    {
+      "system_id": "cast_10163_300",
+      "class": 3,
+      "template": "cast_10163_M100HH",
+      "display_name": "Ultima CST-M100HH",
+      "price_silver": 300000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 300.0
+      }
+    },
+    {
+      "system_id": "braid_custom_260",
+      "class": 11,
+      "template": "braid_40907",
+      "display_name": "HiPower Braid 450LB MC 1200m",
+      "price_silver": 5000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 260.0,
+        "length_m": 5000,
+        "diameter_mm": 0.42
+      }
+    },
+    {
+      "system_id": "braid_custom_500",
+      "class": 11,
+      "template": "braid_40907",
+      "display_name": "HiPower Braid 450LB MC 1200m",
+      "price_silver": 10000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 500.0,
+        "length_m": 5000,
+        "diameter_mm": 0.42
+      }
+    },
+    {
+      "system_id": "braid_custom_730",
+      "class": 11,
+      "template": "braid_40907",
+      "display_name": "HiPower Braid 450LB MC 1200m",
+      "price_silver": 15000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 730.0,
+        "length_m": 5000,
+        "diameter_mm": 0.42
+      }
+    },
+    {
+      "system_id": "braid_custom_800",
+      "class": 11,
+      "template": "braid_40907",
+      "display_name": "HiPower Braid 450LB MC 1200m",
+      "price_silver": 30000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 800.0,
+        "length_m": 5000,
+        "diameter_mm": 0.42
+      }
+    },
+    {
+      "system_id": "braid_custom_832",
+      "class": 11,
+      "template": "braid_40907",
+      "display_name": "HiPower Braid 450LB MC 1200m",
+      "price_silver": 33000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 832.0,
+        "length_m": 5000,
+        "diameter_mm": 0.6
+      }
+    },
+    {
+      "system_id": "snap_n_swivel_custom_900",
+      "class": 14,
+      "template": "snap_n_swivel_40057",
+      "display_name": "Snap'N'Swivel #1",
+      "price_silver": 14.95,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 900.0,
+        "pack_qty": 5
+      }
+    },
+    {
+      "system_id": "clas_20550_120",
+      "class": 12,
+      "template": "clas_20550",
+      "display_name": "Bloody Series 120kg",
+      "price_silver": 5000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 120.0
+      }
+    },
+    {
+      "system_id": "clas_20550_200",
+      "class": 12,
+      "template": "clas_20550",
+      "display_name": "Bloody Series 200kg",
+      "price_silver": 10000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 200.0
+      }
+    },
+    {
+      "system_id": "clas_20550_320",
+      "class": 12,
+      "template": "clas_20550",
+      "display_name": "Bloody Series 320kg",
+      "price_silver": 20000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 320.0
+      }
+    },
+    {
+      "system_id": "triple_21070_900",
+      "class": 12,
+      "template": "triple_21070",
+      "display_name": "SW Tristar 900kg",
+      "price_silver": 50000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 900.0
+      }
+    },
+    {
+      "system_id": "custom_gear_55a",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 55kg 6.8:1",
+      "price_silver": 28200,
+      "price_gold": null,
+      "params": {
+        "ratio": 6.8,
+        "max_pull_kg": 55.0
+      }
+    },
+    {
+      "system_id": "custom_gear_55b",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 55kg 7.7:1",
+      "price_silver": 28200,
+      "price_gold": null,
+      "params": {
+        "ratio": 7.7,
+        "max_pull_kg": 55.0
+      }
+    },
+    {
+      "system_id": "custom_gear_55c",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 55kg 13:1",
+      "price_silver": 28200,
+      "price_gold": null,
+      "params": {
+        "ratio": 13.0,
+        "max_pull_kg": 55.0
+      }
+    },
+    {
+      "system_id": "custom_gear_55bs",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 55kg 7.8:1/2.3:1",
+      "price_silver": 28200,
+      "price_gold": null,
+      "params": {
+        "ratio": 7.8,
+        "ratio2": 2.3,
+        "max_pull_kg": 55.0
+      }
+    },
+    {
+      "system_id": "custom_gear_143a",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 143kg 5.9:1",
+      "price_silver": 63400,
+      "price_gold": null,
+      "params": {
+        "ratio": 5.9,
+        "max_pull_kg": 143.0
+      }
+    },
+    {
+      "system_id": "custom_gear_143b",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 143kg 7.1:1",
+      "price_silver": 63400,
+      "price_gold": null,
+      "params": {
+        "ratio": 7.1,
+        "max_pull_kg": 143.0
+      }
+    },
+    {
+      "system_id": "custom_gear_145",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 145kg 12:1",
+      "price_silver": 63800,
+      "price_gold": null,
+      "params": {
+        "ratio": 12.0,
+        "max_pull_kg": 145.0
+      }
+    },
+    {
+      "system_id": "custom_gear_145as",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 145kg 12:1/3.2:1",
+      "price_silver": 63800,
+      "price_gold": null,
+      "params": {
+        "ratio": 12.0,
+        "ratio2": 3.2,
+        "max_pull_kg": 145.0
+      }
+    },
+    {
+      "system_id": "jerk_10165_300",
+      "class": 3,
+      "template": "jerk_10165_F72HHH",
+      "display_name": "Ultima J-F72HHH 300kg",
+      "price_silver": 320000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 300.0
+      }
+    },
+    {
+      "system_id": "match_10177_100",
+      "class": 3,
+      "template": "match_10177_440",
+      "display_name": "Monster Match 440 100kg",
+      "price_silver": 120000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 100.0
+      }
+    },
+    {
+      "system_id": "match_10078_45",
+      "class": 3,
+      "template": "match_10078_450LC",
+      "display_name": "Rebellion Match 450LC 45kg",
+      "price_silver": 60000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 45.0
+      }
+    },
+    {
+      "system_id": "tele_10167_35",
+      "class": 3,
+      "template": "tele_10167_800",
+      "display_name": "Inferno 800 35kg",
+      "price_silver": 45000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 35.0
+      }
+    },
+    {
+      "system_id": "feeder_10091_55",
+      "class": 3,
+      "template": "feeder_10091_FM130XXH",
+      "display_name": "Royal FM130XXH 55kg",
+      "price_silver": 70000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 55.0
+      }
+    },
+    {
+      "system_id": "pilkr_10212_150",
+      "class": 3,
+      "template": "pilkr_10212_90340",
+      "display_name": "Poseidon Mega Pirk 90340 150kg (+50% XP)",
+      "price_silver": 900000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 150.0
+      },
+      "bonus_rows": [
+        [
+          2,
+          9,
+          true
+        ]
+      ]
+    },
+    {
+      "system_id": "custom_drag_15",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 15kg",
+      "price_silver": 2800,
+      "price_gold": 28,
+      "params": {
+        "max_drag_kg": 15.0
+      }
+    },
+    {
+      "system_id": "custom_drag_23",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 23kg",
+      "price_silver": 4700,
+      "price_gold": 47,
+      "params": {
+        "max_drag_kg": 23.0
+      }
+    },
+    {
+      "system_id": "custom_drag_32",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 32kg",
+      "price_silver": 6900,
+      "price_gold": 69,
+      "params": {
+        "max_drag_kg": 32.0
+      }
+    },
+    {
+      "system_id": "custom_drag_44",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 44kg",
+      "price_silver": 9900,
+      "price_gold": 99,
+      "params": {
+        "max_drag_kg": 44.0
+      }
+    },
+    {
+      "system_id": "custom_drag_50",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 50kg",
+      "price_silver": 11000,
+      "price_gold": 110,
+      "params": {
+        "max_drag_kg": 50.0
+      }
+    },
+    {
+      "system_id": "custom_drag_75",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 75kg",
+      "price_silver": 16600,
+      "price_gold": 166,
+      "params": {
+        "max_drag_kg": 75.0
+      }
+    },
+    {
+      "system_id": "custom_drag_89",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 89kg",
+      "price_silver": 19700,
+      "price_gold": 197,
+      "params": {
+        "max_drag_kg": 89.0
+      }
+    },
+    {
+      "system_id": "custom_drag_93",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 93kg",
+      "price_silver": 20500,
+      "price_gold": 205,
+      "params": {
+        "max_drag_kg": 93.0
+      }
+    },
+    {
+      "system_id": "custom_drag_132",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 132kg",
+      "price_silver": 28400,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 132.0
+      }
+    },
+    {
+      "system_id": "custom_drag_167",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 167kg",
+      "price_silver": 35400,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 167.0
+      }
+    },
+    {
+      "system_id": "custom_drag_189",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 189kg",
+      "price_silver": 41200,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 189.0
+      }
+    },
+    {
+      "system_id": "custom_drag_255",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 255kg",
+      "price_silver": 61100,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 255.0
+      }
+    },
+    {
+      "system_id": "custom_drag_278",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 278kg",
+      "price_silver": 65700,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 278.0
+      }
+    },
+    {
+      "system_id": "custom_drag_332",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 332kg",
+      "price_silver": 76300,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 332.0
+      }
+    },
+    {
+      "system_id": "custom_drag_467",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 467kg",
+      "price_silver": 102100,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 467.0
+      }
+    },
+    {
+      "system_id": "custom_drag_599",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 599kg",
+      "price_silver": 126600,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 599.0
+      }
+    },
+    {
+      "system_id": "custom_drag_741",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "Custom Drag 741kg",
+      "price_silver": 151700,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 741.0
+      }
+    },
+    {
+      "system_id": "custom_gear_65as",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 65kg 15:1/4.2:1",
+      "price_silver": 36900,
+      "price_gold": null,
+      "params": {
+        "ratio": 15.0,
+        "ratio2": 4.2,
+        "max_pull_kg": 65.0
+      }
+    },
+    {
+      "system_id": "custom_gear_93as",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 93kg 6.4:1/2.1:1",
+      "price_silver": 46400,
+      "price_gold": null,
+      "params": {
+        "ratio": 6.4,
+        "ratio2": 2.1,
+        "max_pull_kg": 93.0
+      }
+    },
+    {
+      "system_id": "custom_gear_203as",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 203kg 5.3:1/1.8:1",
+      "price_silver": 94000,
+      "price_gold": null,
+      "params": {
+        "ratio": 5.3,
+        "ratio2": 1.8,
+        "max_pull_kg": 203.0
+      }
+    },
+    {
+      "system_id": "custom_gear_362as",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 362kg 3.2:1/1.2:1",
+      "price_silver": 241200,
+      "price_gold": null,
+      "params": {
+        "ratio": 3.2,
+        "ratio2": 1.2,
+        "max_pull_kg": 362.0
+      }
+    },
+    {
+      "system_id": "custom_gear_595",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "Custom Gear 595kg 2.5:1",
+      "price_silver": 373200,
+      "price_gold": null,
+      "params": {
+        "ratio": 2.5,
+        "max_pull_kg": 595.0
+      }
+    },
+    {
+      "system_id": "lc_custom_50",
+      "class": 57,
+      "template": "lc_40282",
+      "display_name": "Custom Leadcore 50kg",
+      "price_silver": 2000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 50.0
+      }
+    },
+    {
+      "system_id": "lc_custom_80",
+      "class": 57,
+      "template": "lc_40282",
+      "display_name": "Custom Leadcore 80kg",
+      "price_silver": 5000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 80.0
+      }
+    },
+    {
+      "system_id": "lc_custom_120",
+      "class": 57,
+      "template": "lc_40282",
+      "display_name": "Custom Leadcore 120kg",
+      "price_silver": 12000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 120.0
+      }
+    },
+    {
+      "system_id": "lc_custom_180",
+      "class": 57,
+      "template": "lc_40282",
+      "display_name": "Custom Leadcore 180kg",
+      "price_silver": 30000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 180.0
+      }
+    },
+    {
+      "system_id": "lc_custom_260",
+      "class": 57,
+      "template": "lc_40282",
+      "display_name": "Custom Leadcore 260kg",
+      "price_silver": 60000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 260.0
+      }
+    },
+    {
+      "system_id": "lc_custom_300",
+      "class": 57,
+      "template": "lc_40282",
+      "display_name": "Custom Leadcore 300kg",
+      "price_silver": 100000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 300.0
+      }
+    },
+    {
+      "system_id": "ef_land_net_6m",
+      "class": 35,
+      "template": "ef_land_net_3m",
+      "display_name": "Regular landing net 6 m",
+      "price_silver": 55,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      }
+    },
+    {
+      "system_id": "sf_gaff_6m",
+      "class": 35,
+      "template": "sf_gaff",
+      "display_name": "Gaff 6 m",
+      "price_silver": 55,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      }
+    },
+    {
+      "system_id": "sf_gaff_12m",
+      "class": 35,
+      "template": "sf_gaff",
+      "display_name": "Gaff 12 m",
+      "price_silver": 110,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      }
+    },
+    {
+      "system_id": "custom_blank_030",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "基础碳布杆胚 3.0kg",
+      "price_silver": 800,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 3.0
+      }
+    },
+    {
+      "system_id": "custom_blank_045",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "基础碳布杆胚 4.5kg",
+      "price_silver": 1200,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 4.5
+      }
+    },
+    {
+      "system_id": "custom_blank_060",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "30T 升级杆胚 6.0kg",
+      "price_silver": 1800,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 6.0
+      }
+    },
+    {
+      "system_id": "custom_blank_075",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "30T 升级杆胚 7.5kg",
+      "price_silver": 2600,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 7.5
+      }
+    },
+    {
+      "system_id": "custom_blank_090",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "高吨位轻量杆胚 9.0kg",
+      "price_silver": 3600,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 9.0
+      }
+    },
+    {
+      "system_id": "custom_blank_100",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "高吨位轻量杆胚 10.0kg",
+      "price_silver": 4500,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 10.0
+      }
+    },
+    {
+      "system_id": "custom_blank_120",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "30T 通用杆胚 12.0kg",
+      "price_silver": 5500,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 12.0
+      }
+    },
+    {
+      "system_id": "custom_blank_160",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "30T 通用杆胚 16.0kg",
+      "price_silver": 7500,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 16.0
+      }
+    },
+    {
+      "system_id": "custom_blank_210",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "36T 加强杆胚 21.0kg",
+      "price_silver": 10000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 21.0
+      }
+    },
+    {
+      "system_id": "custom_blank_280",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "36T 加强杆胚 28.0kg",
+      "price_silver": 13500,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 28.0
+      }
+    },
+    {
+      "system_id": "custom_blank_360",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "X 交叉补强杆胚 36.0kg",
+      "price_silver": 18000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 36.0
+      }
+    },
+    {
+      "system_id": "custom_blank_460",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "X 交叉补强杆胚 46.0kg",
+      "price_silver": 24000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 46.0
+      }
+    },
+    {
+      "system_id": "custom_blank_580",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "40T 重型杆胚 58.0kg",
+      "price_silver": 30000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 58.0
+      }
+    },
+    {
+      "system_id": "custom_blank_750",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "40T 重型杆胚 75.0kg",
+      "price_silver": 38000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 75.0
+      }
+    },
+    {
+      "system_id": "custom_blank_950",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "M40X 高吨位杆胚 95.0kg",
+      "price_silver": 48000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 95.0
+      }
+    },
+    {
+      "system_id": "custom_blank_1200",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "M40X 高吨位杆胚 120.0kg",
+      "price_silver": 60000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 120.0
+      }
+    },
+    {
+      "system_id": "custom_blank_1550",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "实心根节加强杆胚 155.0kg",
+      "price_silver": 78000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 155.0
+      }
+    },
+    {
+      "system_id": "custom_blank_1950",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "实心根节加强杆胚 195.0kg",
+      "price_silver": 98000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 195.0
+      }
+    },
+    {
+      "system_id": "custom_blank_2400",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "46T 混合布杆胚 240.0kg",
+      "price_silver": 120000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 240.0
+      }
+    },
+    {
+      "system_id": "custom_blank_3300",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "46T 混合布杆胚 330.0kg",
+      "price_silver": 160000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 330.0
+      }
+    },
+    {
+      "system_id": "custom_blank_4600",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "50T 复合杆胚 460.0kg",
+      "price_silver": 215000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 460.0
+      }
+    },
+    {
+      "system_id": "custom_blank_6200",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "50T 复合杆胚 620.0kg",
+      "price_silver": 285000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 620.0
+      }
+    },
+    {
+      "system_id": "custom_blank_8000",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "全节加强重载杆胚 800.0kg",
+      "price_silver": 360000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 800.0
+      }
+    },
+    {
+      "system_id": "custom_blank_9500",
+      "class": 36,
+      "template": "rodblank_ef_corona_s60L",
+      "display_name": "全节加强重载杆胚 950.0kg",
+      "price_silver": 440000,
+      "price_gold": null,
+      "params": {
+        "strength_kg": 950.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n025",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "入门树脂摩擦片 2.5kg",
+      "price_silver": 300,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 2.5
+      }
+    },
+    {
+      "system_id": "custom_drag_n040",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "入门树脂摩擦片 4.0kg",
+      "price_silver": 450,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 4.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n055",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "铜基摩擦片 5.5kg",
+      "price_silver": 650,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 5.5
+      }
+    },
+    {
+      "system_id": "custom_drag_n070",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "铜基摩擦片 7.0kg",
+      "price_silver": 900,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 7.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n085",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "复合纤维摩擦片 8.5kg",
+      "price_silver": 1200,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 8.5
+      }
+    },
+    {
+      "system_id": "custom_drag_n095",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "复合纤维摩擦片 9.5kg",
+      "price_silver": 1500,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 9.5
+      }
+    },
+    {
+      "system_id": "custom_drag_n115",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "铜基摩擦片 11.5kg",
+      "price_silver": 2000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 11.5
+      }
+    },
+    {
+      "system_id": "custom_drag_n150",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "铜基摩擦片 15.0kg",
+      "price_silver": 2800,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 15.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n190",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "碳纤维摩擦片 19.0kg",
+      "price_silver": 3800,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 19.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n250",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "碳纤维摩擦片 25.0kg",
+      "price_silver": 5200,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 25.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n330",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "陶瓷复合摩擦片 33.0kg",
+      "price_silver": 7200,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 33.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n420",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "陶瓷复合摩擦片 42.0kg",
+      "price_silver": 9500,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 42.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n550",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "碳基重型摩擦片 55.0kg",
+      "price_silver": 12000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 55.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n700",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "碳基重型摩擦片 70.0kg",
+      "price_silver": 15500,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 70.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n880",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "金属烧结摩擦片 88.0kg",
+      "price_silver": 19500,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 88.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n1100",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "金属烧结摩擦片 110.0kg",
+      "price_silver": 24000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 110.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n1400",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "重载陶瓷摩擦片 140.0kg",
+      "price_silver": 30000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 140.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n1800",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "重载陶瓷摩擦片 180.0kg",
+      "price_silver": 38000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 180.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n2250",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "重载碳基摩擦片 225.0kg",
+      "price_silver": 55000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 225.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n3100",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "重载碳基摩擦片 310.0kg",
+      "price_silver": 72000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 310.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n4300",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "烧结铜合金摩擦片 430.0kg",
+      "price_silver": 95000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 430.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n5900",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "烧结铜合金摩擦片 590.0kg",
+      "price_silver": 125000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 590.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n7600",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "极端重载陶瓷摩擦片 760.0kg",
+      "price_silver": 155000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 760.0
+      }
+    },
+    {
+      "system_id": "custom_drag_n9200",
+      "class": 9,
+      "template": "drag_5687",
+      "display_name": "极端重载陶瓷摩擦片 920.0kg",
+      "price_silver": 185000,
+      "price_gold": null,
+      "params": {
+        "max_drag_kg": 920.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n065",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "高速单速齿轮 6.5kg 6.3:1",
+      "price_silver": 2100,
+      "price_gold": null,
+      "params": {
+        "ratio": 6.3,
+        "max_pull_kg": 6.5
+      }
+    },
+    {
+      "system_id": "custom_gear_n080",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "高速单速齿轮 8.0kg 6.7:1",
+      "price_silver": 2900,
+      "price_gold": null,
+      "params": {
+        "ratio": 6.7,
+        "max_pull_kg": 8.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n100",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "顶级轻量单速齿轮 10.0kg 7.0:1",
+      "price_silver": 3800,
+      "price_gold": null,
+      "params": {
+        "ratio": 7.0,
+        "max_pull_kg": 10.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n130",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "单速齿轮 13.0kg 5.0:1",
+      "price_silver": 7000,
+      "price_gold": null,
+      "params": {
+        "ratio": 5.0,
+        "max_pull_kg": 13.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n185",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "单速齿轮 18.5kg 5.5:1",
+      "price_silver": 9500,
+      "price_gold": null,
+      "params": {
+        "ratio": 5.5,
+        "max_pull_kg": 18.5
+      }
+    },
+    {
+      "system_id": "custom_gear_n203",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速齿轮 20.3kg 6.4:1/4.2:1",
+      "price_silver": 13000,
+      "price_gold": null,
+      "params": {
+        "ratio": 6.4,
+        "max_pull_kg": 20.3,
+        "ratio2": 4.2
+      }
+    },
+    {
+      "system_id": "custom_gear_n270",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "单速齿轮 27.0kg 6.0:1",
+      "price_silver": 12500,
+      "price_gold": null,
+      "params": {
+        "ratio": 6.0,
+        "max_pull_kg": 27.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n350",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速齿轮 35.0kg 6.6:1/4.5:1",
+      "price_silver": 17000,
+      "price_gold": null,
+      "params": {
+        "ratio": 6.6,
+        "max_pull_kg": 35.0,
+        "ratio2": 4.5
+      }
+    },
+    {
+      "system_id": "custom_gear_n480",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "单速齿轮 48.0kg 6.3:1",
+      "price_silver": 22000,
+      "price_gold": null,
+      "params": {
+        "ratio": 6.3,
+        "max_pull_kg": 48.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n620",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "低速单速齿轮 62.0kg 4.7:1",
+      "price_silver": 35000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.7,
+        "max_pull_kg": 62.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n820",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速齿轮 82.0kg 4.5:1/3.0:1",
+      "price_silver": 48000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.5,
+        "max_pull_kg": 82.0,
+        "ratio2": 3.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n1050",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "低速单速齿轮 105.0kg 4.5:1",
+      "price_silver": 45000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.5,
+        "max_pull_kg": 105.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n1350",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速齿轮 135.0kg 4.4:1/2.9:1",
+      "price_silver": 62000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.4,
+        "max_pull_kg": 135.0,
+        "ratio2": 2.9
+      }
+    },
+    {
+      "system_id": "custom_gear_n1320",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "高速双速齿轮 132.0kg 6.6:1/2.9:1",
+      "price_silver": 62000,
+      "price_gold": null,
+      "params": {
+        "ratio": 6.6,
+        "max_pull_kg": 132.0,
+        "ratio2": 2.9
+      }
+    },
+    {
+      "system_id": "custom_gear_n1700",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "低速单速齿轮 170.0kg 4.2:1",
+      "price_silver": 68000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.2,
+        "max_pull_kg": 170.0
+      }
+    },
+    {
+      "system_id": "custom_gear_n1980",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速齿轮 198.0kg 4.3:1/2.8:1",
+      "price_silver": 88000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.3,
+        "max_pull_kg": 198.0,
+        "ratio2": 2.8
+      }
+    },
+    {
+      "system_id": "custom_gear_n2600",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速校核齿轮 260.0kg 4.6:1/2.6:1",
+      "price_silver": 180000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.6,
+        "max_pull_kg": 260.0,
+        "ratio2": 2.6
+      }
+    },
+    {
+      "system_id": "custom_gear_n3600",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速校核齿轮 360.0kg 4.4:1/2.5:1",
+      "price_silver": 240000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.4,
+        "max_pull_kg": 360.0,
+        "ratio2": 2.5
+      }
+    },
+    {
+      "system_id": "custom_gear_n5000",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速校核齿轮 500.0kg 4.3:1/2.4:1",
+      "price_silver": 320000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.3,
+        "max_pull_kg": 500.0,
+        "ratio2": 2.4
+      }
+    },
+    {
+      "system_id": "custom_gear_n6800",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速校核齿轮 680.0kg 4.2:1/2.3:1",
+      "price_silver": 420000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.2,
+        "max_pull_kg": 680.0,
+        "ratio2": 2.3
+      }
+    },
+    {
+      "system_id": "custom_gear_n8500",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速校核齿轮 850.0kg 4.1:1/2.2:1",
+      "price_silver": 520000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.1,
+        "max_pull_kg": 850.0,
+        "ratio2": 2.2
+      }
+    },
+    {
+      "system_id": "custom_gear_n9800",
+      "class": 52,
+      "template": "gear_5583",
+      "display_name": "双速校核齿轮 980.0kg 4.0:1/2.1:1",
+      "price_silver": 620000,
+      "price_gold": null,
+      "params": {
+        "ratio": 4.0,
+        "max_pull_kg": 980.0,
+        "ratio2": 2.1
+      }
+    },
+    {
+      "system_id": "braid_custom_943",
+      "class": 11,
+      "template": "braid_40907",
+      "display_name": "HiPower Braid 943kg 1200m",
+      "price_silver": 12000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 943.0,
+        "length_m": 1200,
+        "diameter_mm": 0.62
+      }
+    },
+    {
+      "system_id": "braid_custom_102",
+      "class": 11,
+      "template": "braid_40907",
+      "display_name": "HiPower Braid 102kg 1200m",
+      "price_silver": 1500,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 102.0,
+        "length_m": 1200,
+        "diameter_mm": 0.67
+      }
+    },
+    {
+      "system_id": "braid_custom_1032",
+      "class": 11,
+      "template": "braid_40907",
+      "display_name": "HiPower Braid 1032kg 5000m",
+      "price_silver": 41000,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 1032.0,
+        "length_m": 5000,
+        "diameter_mm": 0.8
+      }
+    },
+    {
+      "system_id": "mono_custom_92",
+      "class": 11,
+      "template": "mono_40874",
+      "display_name": "HiPower Nylon 92kg 1.34mm 5000m",
+      "price_silver": 923,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 92.0,
+        "length_m": 5000,
+        "diameter_mm": 1.34
+      }
+    },
+    {
+      "system_id": "mono_custom_124",
+      "class": 11,
+      "template": "mono_40874",
+      "display_name": "HiPower Nylon 124kg 1.5mm 5000m",
+      "price_silver": 1100,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 124.0,
+        "length_m": 5000,
+        "diameter_mm": 1.5
+      }
+    },
+    {
+      "system_id": "mono_custom_160",
+      "class": 11,
+      "template": "mono_40874",
+      "display_name": "HiPower Nylon 160kg 1.8mm 5000m",
+      "price_silver": 1436,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 160.0,
+        "length_m": 5000,
+        "diameter_mm": 1.8
+      }
+    },
+    {
+      "system_id": "mono_custom_230",
+      "class": 11,
+      "template": "mono_40874",
+      "display_name": "HiPower Nylon 230kg 2.2mm 5000m",
+      "price_silver": 1900,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 230.0,
+        "length_m": 5000,
+        "diameter_mm": 2.2
+      }
+    },
+    {
+      "system_id": "mono_custom_280",
+      "class": 11,
+      "template": "mono_40874",
+      "display_name": "HiPower Nylon 280kg 2.5mm 5000m",
+      "price_silver": 2400,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 280.0,
+        "length_m": 5000,
+        "diameter_mm": 2.5
+      }
+    },
+    {
+      "system_id": "mono_custom_340",
+      "class": 11,
+      "template": "mono_40874",
+      "display_name": "HiPower Nylon 340kg 3mm 5000m",
+      "price_silver": 3200,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 340.0,
+        "length_m": 5000,
+        "diameter_mm": 3.0
+      }
+    },
+    {
+      "system_id": "fluoro_custom_73",
+      "class": 11,
+      "template": "fluoro_40320",
+      "display_name": "SL-Type Fluorocarbon 73kg 1.32mm 100m",
+      "price_silver": 320,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 73.0,
+        "length_m": 100,
+        "diameter_mm": 1.32
+      }
+    },
+    {
+      "system_id": "fluoro_custom_112",
+      "class": 11,
+      "template": "fluoro_40320",
+      "display_name": "SL-Type Fluorocarbon 112kg 1.42mm 100m",
+      "price_silver": 410,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 112.0,
+        "length_m": 100,
+        "diameter_mm": 1.42
+      }
+    },
+    {
+      "system_id": "snap_n_swivel_custom_1000",
+      "class": 14,
+      "template": "snap_n_swivel_40057",
+      "display_name": "Snap'N'Swivel 1000kg",
+      "price_silver": 14.95,
+      "price_gold": null,
+      "shop": {
+        "stock": 9999
+      },
+      "params": {
+        "strength_kg": 1000.0,
+        "pack_qty": 5
+      }
+    }
+  ]
+}

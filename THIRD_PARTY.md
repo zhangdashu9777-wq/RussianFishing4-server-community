@@ -9,5 +9,6 @@
 | `rf4-server/rf4server/biterandom.py` | 鱼体力和抗疲劳计算 |
 | `rf4-server/data/fight_curves_sets.json` | 上游的同名曲线表，来源记录在文件的 `_source` 字段 |
 | `rf4-server/data/compat_parts.json` | 上游 `server_data/compat_parts.json` 中的部件兼容表，原测试线维修说明记录了来源 |
+| `rf4-server/data/fish_pull_k.json` | 根据上游观测拟合的搏鱼参数 |
 
 Copyright (c) 2026 fish-localserver-simulate contributors. [上游项目](https://github.com/glance522/rf4_server_simulator) · [随附的完整 MIT 许可证](LICENSES/glance522-rf4-server-simulator-MIT.txt)

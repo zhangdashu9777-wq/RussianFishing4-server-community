@@ -1,0 +1,49 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Account databases, saves, and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.bak*
+stream_states.pkl*
+launcher_pids.json
+/rf4-server/data/reel_scale_state.json
+/rf4-server/data/never_unhook_cave.json
+
+# Local certificates and credentials
+*.key
+*.pfx
+*.p12
+.env
+.env.*
+/rf4-server/data/admin-control.json
+/rf4-server/data/admin-control.tmp
+/rf4-server/data/certs/api.crt
+/rf4-server/data/certs/api.csr
+
+# Generated logs, screenshots, and temporary output
+*.log
+*.log.*
+/rf4-server/data/logs/
+tmp/
+screenshots/
+tmprods_out*
+tmpsnap_out*
+test-results*.json
+steam_api64.dll.nosteam-backup
+
+# Local worktrees, scratch work, and exported deliverables
+/work/
+/outputs/
+
+# 运行态文件
+/rf4-server/data/launcher_heartbeat.txt
+/CON

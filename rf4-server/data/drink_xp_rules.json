@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "stack_policy": "总口数跨饮品累加，封顶 50 口；超出时优先保留单口加成最高的饮品；每款各自计时，再次饮用刷新该款时长；离线暂停",
+ "max_portions": 50,
+ "result_bonus": {
+  "enabled": true,
+  "bonus_rows": false,
+  "reward_cards": true,
+  "result_bonus_items": true,
+  "exp_type": 57,
+  "reward_alias": "173",
+  "alcohol_type": 55,
+  "nonalcohol_type": 59,
+  "alcohol_reward_type": 55,
+  "nonalcohol_reward_type": 59,
+  "alcohol_text": "酒兴",
+  "nonalcohol_text": "经验加倍"
+ }
+}

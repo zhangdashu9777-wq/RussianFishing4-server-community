@@ -30,6 +30,7 @@ import struct
 import time
 import uuid
 
+from rf4server.fixtureids import fixture_id
 from rf4server import dtomodel, reelparams
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,9 +51,8 @@ CARD_SOURCE_FISH_FIELD = "peipahjmida"
 # 9 gloves, 10 class-24 clothing. Equipped clothes remain in container 0.
 CLOTHING_SLOT_CLASSES = {5: 22, 6: 23, 7: 37, 8: 25, 9: 21, 10: 24}
 CLOTHING_CLASSES = frozenset(CLOTHING_SLOT_CLASSES.values())
-# apbjefgdheg.epblpgkpiin is a native static constant, not a captured player:
-# .cctor RVA 0x11af270 parses the GUID literal at metadata usage 0x4099820.
-CLOTHING_BODY_GUID = bytes.fromhex("d1327a94cc61b440afeea717cf3172d9")
+# Use the clothing-body identity selected for this local data set.
+CLOTHING_BODY_GUID = fixture_id("CLOTHING_BODY")
 _CLOTHING_DEF_FIELDS = ("eafhompmmjp", "ifgmepmieep", "dbpdpmampch", "pfmkddjjegc")
 
 _DEFS: dict[str, list[int]] | None = None

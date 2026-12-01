@@ -1,0 +1,132 @@
+{
+  "updated": "2026-11-15",
+  "note": "轮油属性（用户 2026-11-15 提供）。silver_cents = 银币价 × 100（客户端显示 = 分 ÷ 100）；durability_pct = 轮子所有部件耐久加成（100 = 原样，267.3 = 磨损速度为原来的 1/2.673）；cast_pct = 抛投距离加成百分比。",
+  "oils": {
+    "ef_reel_oil": {
+      "name": "Express Fishing EF Reel Oil",
+      "silver_cents": 490,
+      "durability_pct": 100.0,
+      "cast_pct": 1.55
+    },
+    "oil_aquatica": {
+      "name": "Aquatica Reel Oil",
+      "silver_cents": 1380,
+      "durability_pct": 100.0,
+      "cast_pct": 0.0
+    },
+    "syb_reel_oil": {
+      "name": "Syberia SYB Reel Oil",
+      "silver_cents": 2460,
+      "durability_pct": 100.0,
+      "cast_pct": 1.5
+    },
+    "spk_reel_oil": {
+      "name": "Sputnik Reel Oil",
+      "silver_cents": 2975,
+      "durability_pct": 102.33,
+      "cast_pct": 2.34
+    },
+    "msh_reel_oil": {
+      "name": "Marshall Reel Oil",
+      "silver_cents": 3580,
+      "durability_pct": 102.33,
+      "cast_pct": 0.77
+    },
+    "tama_reel_oil": {
+      "name": "TAMA Reel Oil",
+      "silver_cents": 4250,
+      "durability_pct": 110.33,
+      "cast_pct": 1.55
+    },
+    "trd_reel_oil": {
+      "name": "Trident Reel Oil",
+      "silver_cents": 4480,
+      "durability_pct": 100.0,
+      "cast_pct": 3.15
+    },
+    "blg_reel_oil": {
+      "name": "Beluga 线轮油",
+      "silver_cents": 4590,
+      "durability_pct": 109.6,
+      "cast_pct": 2.34
+    },
+    "zmn_reel_oil": {
+      "name": "Zeiman Reel Oil",
+      "silver_cents": 4770,
+      "durability_pct": 110.33,
+      "cast_pct": 3.15
+    },
+    "sat_reel_oil": {
+      "name": "SAT Reel Oil",
+      "silver_cents": 5490,
+      "durability_pct": 110.33,
+      "cast_pct": 3.15
+    },
+    "reef_reel_oil": {
+      "name": "Reef Reel Oil",
+      "silver_cents": 5990,
+      "durability_pct": 102.33,
+      "cast_pct": 3.97
+    },
+    "sl_d_reel_oil": {
+      "name": "SynthLab Dynamic Oil",
+      "silver_cents": 9980,
+      "durability_pct": 112.87,
+      "cast_pct": 4.8
+    },
+    "sb_r_reel_oil": {
+      "name": "STAB Bearings Reactive Oil",
+      "silver_cents": 14880,
+      "durability_pct": 100.0,
+      "cast_pct": 4.8
+    },
+    "m_au_reel_oil": {
+      "name": "Mechanics Aero UltraOil",
+      "silver_cents": 15690,
+      "durability_pct": 102.33,
+      "cast_pct": 5.65
+    },
+    "c_zg_reel_oil": {
+      "name": "Cosmic Zero Gravity Oil",
+      "silver_cents": 15980,
+      "durability_pct": 100.0,
+      "cast_pct": 7.38
+    },
+    "sl_b_reel_oil": {
+      "name": "SynthLab Balance Oil",
+      "silver_cents": 7890,
+      "durability_pct": 112.87,
+      "cast_pct": 3.15
+    },
+    "sb_b_reel_oil": {
+      "name": "STAB Bearings Base Oil",
+      "silver_cents": 9880,
+      "durability_pct": 121.34,
+      "cast_pct": 3.97
+    },
+    "m_g_reel_oil": {
+      "name": "Mechanics Generic Oil",
+      "silver_cents": 10980,
+      "durability_pct": 129.26,
+      "cast_pct": 3.97
+    },
+    "sb_s_reel_oil": {
+      "name": "STAB Bearings Solid Oil",
+      "silver_cents": 9880,
+      "durability_pct": 145.61,
+      "cast_pct": 2.34
+    },
+    "sl_hm_reel_oil": {
+      "name": "SynthLab Heavy Mixture Oil",
+      "silver_cents": 9980,
+      "durability_pct": 148.07,
+      "cast_pct": 1.55
+    },
+    "sb_e_reel_oil": {
+      "name": "STAB Bearings Extra Solid Oil",
+      "silver_cents": 31880,
+      "durability_pct": 267.3,
+      "cast_pct": 0.77
+    }
+  }
+}
