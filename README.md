@@ -1,18 +1,22 @@
-# Russian Fishing 4 社区服务端源码
+# Go 服务端支线
 
-这里公开项目自有的服务端源码，供研究钓鱼逻辑、维护代码和运行离线测试。选择下方分支查看源码、第三方声明和本次验证结果。
+该分支公开原 `go支线` 在 `f82ea4ca1c16fe38623e91ca53cc35a089a70e45` 的 Go 移植代码。源码位于 [rf4-server/go](rf4-server/go)，包含账号与库存、抛竿和咬钩、上鱼结算、资格奖励、修理、商店、聊天及比赛逻辑。
 
-| 分支 | 主要内容 | 原分支版本 |
-| --- | --- | --- |
-| [go支线](https://github.com/zhangdashu9777-wq/RussianFishing4-server-community/tree/go%E6%94%AF%E7%BA%BF) | Go 移植，包括钓组、咬钩、技能、商店及结算逻辑 | `f82ea4c` |
-| [test-baseline](https://github.com/zhangdashu9777-wq/RussianFishing4-server-community/tree/test-baseline) | Python 测试线，包括状态持久化、钓鱼规则、奖励和回归测试 | `ba036dc` |
+## 运行离线测试
 
-两条公开分支均从经过筛选的源码快照开始。公开内容不含游戏客户端、提取的客户端资源、登录替代组件、私有仓库历史或安装包。单独克隆源码无法直接部署整套游戏服务。
+从本分支根目录执行以下命令。这组测试使用 Go 标准库和合成数据，无需游戏客户端。发布时使用 Go 1.25.14，在关闭模块下载的环境中运行，**3 项全部通过**。
 
-## 贡献与许可
+```sh
+cd rf4-server/go
+go test -v -count=1 scrypt.go scrypt_test.go pypow.go pyformat.go rodtype.go offline_snapshot_test.go
+```
 
-原分支提交署名包括 zhangdashu9777-wq、ruokeai、courver 和 Codex。项目自有源码采用 **BSD Zero Clause（0BSD）**，可自由使用、修改、再分发和商用，下游无需保留署名。第三方材料继续适用各自许可证。[贡献人员与来源](CONTRIBUTORS.md) · [0BSD 全文](LICENSE)
+三项测试分别校验密码派生结果与 Python 对照值、跨语言数值兼容、合成钓竿定义的类别判断。
 
-## 当前问题
+## 构建与源码范围
 
-Go 比赛排名和部分创建选项仍不完整，Python 有部分配件映射与资格界面行为待验证。两条分支的已知限制、历史验证与本次验证范围见[问题清单](KNOWN_ISSUES.md)。
+常规的 `go test ./...` 在加载 `go:embed` 资源时停止，本次复测首先报告缺少 `backpack_data.json`。源码中共有 20 个嵌入资源路径未随快照分发，涉及背包、商店、制作等功能。原网络启动入口和客户端联机所需材料也未收录，因此此版本不能直接构建为可部署的服务器。
+
+在原 Go 模块的源码和模块清单中，117 个文件逐字节保留，8 个文件经过局部裁剪或换用合成样本。原启动入口和对应的握手测试未收录。公开版另附一个可独立运行的测试文件 `offline_snapshot_test.go`。
+
+项目自有部分采用 [0BSD](LICENSE)。搏鱼相关的上游实现保留 MIT 许可，天气随机数参考算法附有三条款 BSD 声明。[第三方声明](THIRD_PARTY.md) · [原分支贡献者](CONTRIBUTORS.md) · [已知问题](KNOWN_ISSUES.md) · [仓库首页](https://github.com/zhangdashu9777-wq/RussianFishing4-server-community)
