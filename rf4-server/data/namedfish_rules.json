@@ -1,0 +1,15 @@
+{
+ "enabled": true,
+ "mode": "normal",
+ "growth_per_day": 0.004,
+ "max_growth_multiplier": 1.6,
+ "generation_bonus": 0.01,
+ "history_limit": 50,
+ "name_min_length": 2,
+ "name_max_length": 24,
+ "bite_share_of_super": 0.5,
+ "debug_species": null,
+ "listing_catched": "ticks",
+ "listing_preset": "full",
+ "listing_history_userid": true
+}

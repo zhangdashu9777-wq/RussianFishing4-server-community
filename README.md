@@ -15,8 +15,12 @@ go test -v -count=1 scrypt.go scrypt_test.go pypow.go pyformat.go rodtype.go off
 
 ## 构建与源码范围
 
-常规的 `go test ./...` 在加载 `go:embed` 资源时停止，本次复测首先报告缺少 `backpack_data.json`。源码中共有 20 个嵌入资源路径未随快照分发，涉及背包、商店、制作等功能。原网络启动入口和客户端联机所需材料也未收录，因此此版本不能直接构建为可部署的服务器。
+常规的 `go test ./...` 在加载 `go:embed` 资源时停止，本次复测首先报告缺少 `backpack_data.json`。原代码引用 20 份嵌入资源。公开版本收录 2 份完整资源、8 份资源中的可公开字段，其余 10 份缺失，涉及背包、商店、制作等功能。[逐文件清单](PUBLIC_DATA.md)原网络启动入口和客户端联机所需材料也未收录，因此此版本不能直接构建为可部署的服务器。
 
-在原 Go 模块的源码和模块清单中，117 个文件逐字节保留，8 个文件经过局部裁剪或换用合成样本。原启动入口和对应的握手测试未收录。公开版另附一个可独立运行的测试文件 `offline_snapshot_test.go`。
+公开版包括 Go 核心业务代码和回归用例、43 个对照数据导出脚本、Debian 打包工具和 Windows 管理端 C# 源码。核心保留账号、管理、断线状态、目录、聊天和结算等模块，带有玩家信息的用例采用合成样本。[导出工具](rf4-server/go/testdata/README.md) · [打包与验包](rf4-server/go/packaging/README.md)
+
+### 继承的 Python 后端
+
+`rf4-server/rf4server/`、`rf4-server/rf4state/`、`rf4-server/rf4admin/` 和 `rf4-server/rf4gateway/` 保存本分支继承的业务、持久化、管理和注册代码。市场定价、货架过滤、处理器和对应测试按 Go 分支自己的版本迁移，可与 Python 测试线对照。在 `rf4-server/` 目录运行 `python -B tools/run_public_tests.py` 可验证公开的离线用例，本次 **109 项全部通过**。
 
 项目自有部分采用 [0BSD](LICENSE)。搏鱼相关的上游实现保留 MIT 许可，天气随机数参考算法附有三条款 BSD 声明。[第三方声明](THIRD_PARTY.md) · [原分支贡献者](CONTRIBUTORS.md) · [已知问题](KNOWN_ISSUES.md) · [仓库首页](https://github.com/zhangdashu9777-wq/RussianFishing4-server-community)

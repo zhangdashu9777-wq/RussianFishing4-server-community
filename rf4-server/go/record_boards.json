@@ -1,0 +1,12 @@
+{
+ "aliases": {
+  "a_sleeper": "a.sleeper",
+  "c_carp": "c.carp",
+  "c_roach": "c.roach",
+  "s_orfe": "s.orfe",
+  "n_pike": "n.pike",
+  "s_bream": "s.bream",
+  "e_chub": "e.chub",
+  "e_pikeperch": "e.pikeperch"
+ }
+}

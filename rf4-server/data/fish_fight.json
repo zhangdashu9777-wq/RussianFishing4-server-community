@@ -1,0 +1,2822 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "_source": "2026-11-04 用户提供的鱼种体重表及已确认的80/130/205 kg装备标尺。所有新增系数为本服游戏平衡设计。",
+  "_boundary": "kgf字段是平衡目标，不是客户端实测张力。odbiihjlfop映射客户端体力预算；真实泄力和张力仍由原生客户端计算。",
+  "modes": {
+    "bottom": {
+      "equipment_limit_kgf": 80,
+      "weight_knee_kg": 100,
+      "reference_upper_multiplier": 3,
+      "large_exponent": 0.1,
+      "_native_override_note": "底杆鱼的冲刺触发 mgcgpgcjmil 恒定 1.0。官服 2026-11-01 抓包 21 条 14/14 该字段全为 1.0；此前按性格配成 0.06~0.25，鱼大部分时间不动，表现为咬钩前游得慢、只在饵边舔钩不吞。想回到性格差异删掉本段即可。",
+      "native_override": {
+        "mgcgpgcjmil": 1.0
+      }
+    },
+    "lure": {
+      "equipment_limit_kgf": 130,
+      "weight_knee_kg": 50,
+      "reference_upper_multiplier": 3,
+      "large_exponent": 0.2,
+      "_native_override_note": "路亚同样把 mgcgpgcjmil 锁成官服的 1.0（2026-11-07 用户反馈路亚鱼追不上拟饵）。该字段是鱼每帧向目标速度逼近的增益：底钓按性格配 0.06~0.25 时已实测到「鱼大部分时间不动、游得慢」，路亚按性格是 0.35~0.5，收线时鱼加速跟不上饵的移动，表现就是追不上。官服 2026-11-01 抓包 21 条 14/14 该字段全为 1.0。",
+      "native_override": {
+        "mgcgpgcjmil": 1.0
+      }
+    },
+    "sea": {
+      "equipment_limit_kgf": 205,
+      "weight_knee_kg": 450,
+      "reference_upper_multiplier": 3.2,
+      "large_exponent": 0.12,
+      "_native_override_note": "海钓同样把 mgcgpgcjmil 锁成官服的 1.0（2026-11-07 用户要求核对后同修）。57 种海鱼原先按性格取 0.001~0.45，没有一个 1.0：35 种「海底重压」只有 0.2，贝类 0.001、蟹类 0.03。海钓收线快、鱼重，低增益下鱼追不上拟饵；该字段只决定逼近目标速度的速率，最终速度仍受游动幅度限制，贝类/蟹类不会因此瞬移。",
+      "native_override": {
+        "mgcgpgcjmil": 1.0
+      }
+    }
+  },
+  "globals": {
+    "small_exponent": 0.5,
+    "knee_load_ratio": 0.85,
+    "stamina_base": 100,
+    "stamina_weight_exponent": 0.25,
+    "overload_stamina_factor": 1.2
+  },
+  "profiles": {
+    "温和型": {
+      "steady_ratio": 0.7,
+      "stamina_multiplier": 0.8,
+      "burst_seconds": 1.2,
+      "recovery_seconds": 9,
+      "native": {
+        "hlmajchojod": 0.65,
+        "hdbmdboaecp": 8,
+        "mgcgpgcjmil": 0.18,
+        "oeflihacoij": 0.55,
+        "gjebjkpbigo": 0.95,
+        "obephhmklbi": 0.3
+      }
+    },
+    "小鱼型": {
+      "steady_ratio": 0.6,
+      "stamina_multiplier": 0.4,
+      "burst_seconds": 0.6,
+      "recovery_seconds": 8,
+      "native": {
+        "hlmajchojod": 0.52,
+        "hdbmdboaecp": 4,
+        "mgcgpgcjmil": 0.06,
+        "oeflihacoij": 0.42,
+        "gjebjkpbigo": 0.85,
+        "obephhmklbi": 0.3
+      }
+    },
+    "底栖短促": {
+      "steady_ratio": 0.68,
+      "stamina_multiplier": 0.6,
+      "burst_seconds": 0.9,
+      "recovery_seconds": 10,
+      "native": {
+        "hlmajchojod": 0.6,
+        "hdbmdboaecp": 6,
+        "mgcgpgcjmil": 0.1,
+        "oeflihacoij": 0.5,
+        "gjebjkpbigo": 0.9,
+        "obephhmklbi": 0.3
+      }
+    },
+    "鲤鱼耐力": {
+      "steady_ratio": 0.75,
+      "stamina_multiplier": 1.05,
+      "burst_seconds": 2,
+      "recovery_seconds": 10,
+      "native": {
+        "hlmajchojod": 0.78,
+        "hdbmdboaecp": 12,
+        "mgcgpgcjmil": 0.25,
+        "oeflihacoij": 0.62,
+        "gjebjkpbigo": 1.0,
+        "obephhmklbi": 0.3
+      }
+    },
+    "鲶鱼耐力": {
+      "steady_ratio": 0.78,
+      "stamina_multiplier": 1.1,
+      "burst_seconds": 2.5,
+      "recovery_seconds": 11,
+      "native": {
+        "hlmajchojod": 0.75,
+        "hdbmdboaecp": 10,
+        "mgcgpgcjmil": 0.2,
+        "oeflihacoij": 0.6,
+        "gjebjkpbigo": 1.0,
+        "obephhmklbi": 0.3
+      }
+    },
+    "重型耐力": {
+      "steady_ratio": 0.76,
+      "stamina_multiplier": 1.15,
+      "burst_seconds": 3,
+      "recovery_seconds": 12,
+      "native": {
+        "hlmajchojod": 0.72,
+        "hdbmdboaecp": 10,
+        "mgcgpgcjmil": 0.18,
+        "oeflihacoij": 0.58,
+        "gjebjkpbigo": 0.9,
+        "obephhmklbi": 0.3
+      }
+    },
+    "伏击爆发": {
+      "steady_ratio": 0.55,
+      "stamina_multiplier": 0.85,
+      "burst_seconds": 1.4,
+      "recovery_seconds": 10,
+      "native": {
+        "hlmajchojod": 0.95,
+        "hdbmdboaecp": 30,
+        "mgcgpgcjmil": 0.35,
+        "oeflihacoij": 0.7,
+        "gjebjkpbigo": 1.3,
+        "obephhmklbi": 0.3
+      }
+    },
+    "掠食冲刺": {
+      "steady_ratio": 0.6,
+      "stamina_multiplier": 0.95,
+      "burst_seconds": 1.8,
+      "recovery_seconds": 9,
+      "native": {
+        "hlmajchojod": 0.9,
+        "hdbmdboaecp": 24,
+        "mgcgpgcjmil": 0.38,
+        "oeflihacoij": 0.72,
+        "gjebjkpbigo": 1.3,
+        "obephhmklbi": 0.3
+      }
+    },
+    "流水冲刺": {
+      "steady_ratio": 0.65,
+      "stamina_multiplier": 1,
+      "burst_seconds": 1.8,
+      "recovery_seconds": 9,
+      "native": {
+        "hlmajchojod": 0.92,
+        "hdbmdboaecp": 20,
+        "mgcgpgcjmil": 0.4,
+        "oeflihacoij": 0.75,
+        "gjebjkpbigo": 1.2,
+        "obephhmklbi": 0.3
+      }
+    },
+    "鲑鳟连冲": {
+      "steady_ratio": 0.65,
+      "stamina_multiplier": 1.05,
+      "burst_seconds": 2,
+      "recovery_seconds": 9,
+      "native": {
+        "hlmajchojod": 1.0,
+        "hdbmdboaecp": 32,
+        "mgcgpgcjmil": 0.5,
+        "oeflihacoij": 0.8,
+        "gjebjkpbigo": 1.3,
+        "obephhmklbi": 0.3
+      }
+    },
+    "白鲑轻型": {
+      "steady_ratio": 0.63,
+      "stamina_multiplier": 0.65,
+      "burst_seconds": 1,
+      "recovery_seconds": 10,
+      "native": {
+        "hlmajchojod": 0.65,
+        "hdbmdboaecp": 8,
+        "mgcgpgcjmil": 0.16,
+        "oeflihacoij": 0.5,
+        "gjebjkpbigo": 0.95,
+        "obephhmklbi": 0.3
+      }
+    },
+    "缠绕型": {
+      "steady_ratio": 0.73,
+      "stamina_multiplier": 1,
+      "burst_seconds": 1.8,
+      "recovery_seconds": 10,
+      "native": {
+        "hlmajchojod": 0.78,
+        "hdbmdboaecp": 16,
+        "mgcgpgcjmil": 0.25,
+        "oeflihacoij": 0.65,
+        "gjebjkpbigo": 1.35,
+        "obephhmklbi": 0.3
+      }
+    },
+    "海洋高速": {
+      "steady_ratio": 0.62,
+      "stamina_multiplier": 1.1,
+      "burst_seconds": 2.3,
+      "recovery_seconds": 10,
+      "native": {
+        "hlmajchojod": 1.02,
+        "hdbmdboaecp": 36,
+        "mgcgpgcjmil": 0.45,
+        "oeflihacoij": 0.82,
+        "gjebjkpbigo": 1.25,
+        "obephhmklbi": 0.3
+      }
+    },
+    "海底重压": {
+      "steady_ratio": 0.75,
+      "stamina_multiplier": 0.95,
+      "burst_seconds": 2,
+      "recovery_seconds": 11,
+      "native": {
+        "hlmajchojod": 0.72,
+        "hdbmdboaecp": 12,
+        "mgcgpgcjmil": 0.2,
+        "oeflihacoij": 0.6,
+        "gjebjkpbigo": 0.95,
+        "obephhmklbi": 0.3
+      }
+    },
+    "甩头型": {
+      "steady_ratio": 0.68,
+      "stamina_multiplier": 0.9,
+      "burst_seconds": 1.2,
+      "recovery_seconds": 10,
+      "native": {
+        "hlmajchojod": 0.82,
+        "hdbmdboaecp": 18,
+        "mgcgpgcjmil": 0.22,
+        "oeflihacoij": 0.62,
+        "gjebjkpbigo": 1.35,
+        "obephhmklbi": 0.3
+      }
+    },
+    "轻型拾取": {
+      "steady_ratio": 0.65,
+      "stamina_multiplier": 0.2,
+      "burst_seconds": 0.4,
+      "recovery_seconds": 12,
+      "native": {
+        "hlmajchojod": 0.45,
+        "hdbmdboaecp": 0.1,
+        "mgcgpgcjmil": 0.001,
+        "oeflihacoij": 0.1,
+        "gjebjkpbigo": 0.8,
+        "obephhmklbi": 0.3
+      }
+    },
+    "鱿鱼脉冲": {
+      "steady_ratio": 0.5,
+      "stamina_multiplier": 0.65,
+      "burst_seconds": 0.9,
+      "recovery_seconds": 9,
+      "native": {
+        "hlmajchojod": 0.85,
+        "hdbmdboaecp": 20,
+        "mgcgpgcjmil": 0.3,
+        "oeflihacoij": 0.65,
+        "gjebjkpbigo": 1.0,
+        "obephhmklbi": 0.3
+      }
+    },
+    "蟹类拖拽": {
+      "steady_ratio": 0.7,
+      "stamina_multiplier": 0.55,
+      "burst_seconds": 0.6,
+      "recovery_seconds": 12,
+      "native": {
+        "hlmajchojod": 0.5,
+        "hdbmdboaecp": 2,
+        "mgcgpgcjmil": 0.03,
+        "oeflihacoij": 0.35,
+        "gjebjkpbigo": 0.8,
+        "obephhmklbi": 0.3
+      }
+    }
+  },
+  "species": {
+    "g_tench": {
+      "name": "金丁鱥",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 6,
+      "max_kg": 14.912
+    },
+    "a.sleeper": {
+      "name": "葛氏鲈塘鳢",
+      "mode": "bottom",
+      "profile": "底栖短促",
+      "upper_multiplier": 1.2,
+      "valuable_kg": 0.0307692307692308,
+      "trophy_kg": 0.4,
+      "super_kg": 0.7,
+      "max_kg": 1.596
+    },
+    "frog": {
+      "name": "青蛙",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.6,
+      "valuable_kg": 0.0146153846153846,
+      "trophy_kg": 0.19,
+      "super_kg": 0.25,
+      "max_kg": 0.598
+    },
+    "crucian": {
+      "name": "银鲫",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.146153846153846,
+      "trophy_kg": 1.9,
+      "super_kg": 3.2,
+      "max_kg": 7.996
+    },
+    "c.carp": {
+      "name": "金鲫",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.138461538461538,
+      "trophy_kg": 1.8,
+      "super_kg": 2.9,
+      "max_kg": 6.998
+    },
+    "c.roach": {
+      "name": "常见拟鲤",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.3,
+      "valuable_kg": 0.0923076923076923,
+      "trophy_kg": 1.2,
+      "super_kg": 2,
+      "max_kg": 4.996
+    },
+    "s.orfe": {
+      "name": "圆腹雅罗鱼",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 6.5,
+      "max_kg": 15.986
+    },
+    "ruffe": {
+      "name": "梅花鲈",
+      "mode": "bottom",
+      "profile": "底栖短促",
+      "upper_multiplier": 1,
+      "valuable_kg": 0.0107692307692308,
+      "trophy_kg": 0.14,
+      "super_kg": 0.22,
+      "max_kg": 0.498
+    },
+    "perch": {
+      "name": "鲈鱼",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.123076923076923,
+      "trophy_kg": 1.6,
+      "super_kg": 2.7,
+      "max_kg": 6.996
+    },
+    "w_catfish": {
+      "name": "欧洲六须鲇",
+      "mode": "bottom",
+      "profile": "鲶鱼耐力",
+      "upper_multiplier": 3,
+      "valuable_kg": 7.69230769230769,
+      "trophy_kg": 100,
+      "super_kg": 200,
+      "max_kg": 521.692
+    },
+    "c_bleak": {
+      "name": "欧鲌",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.00846153846153846,
+      "trophy_kg": 0.11,
+      "super_kg": 0.16,
+      "max_kg": 0.398
+    },
+    "carp": {
+      "name": "普通鲤鱼",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.53846153846154,
+      "trophy_kg": 20,
+      "super_kg": 30,
+      "max_kg": 79.996
+    },
+    "n.pike": {
+      "name": "常见狗鱼",
+      "mode": "lure",
+      "profile": "伏击爆发",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 0.923076923076923,
+      "trophy_kg": 12,
+      "super_kg": 20,
+      "max_kg": 59.96
+    },
+    "s.bream": {
+      "name": "银鲷鱼",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.0615384615384615,
+      "trophy_kg": 0.8,
+      "super_kg": 1.2,
+      "max_kg": 2.798
+    },
+    "m_carp": {
+      "name": "镜鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 99.994
+    },
+    "bream": {
+      "name": "欧鳊",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.5,
+      "valuable_kg": 0.338461538461538,
+      "trophy_kg": 4.4,
+      "super_kg": 7,
+      "max_kg": 15.954
+    },
+    "e.chub": {
+      "name": "诸子鲦",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 7,
+      "max_kg": 15.98
+    },
+    "tench": {
+      "name": "丁鱥",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 6,
+      "max_kg": 14.984
+    },
+    "midori_g": {
+      "name": "绿鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 32,
+      "max_kg": 64.66
+    },
+    "vjun": {
+      "name": "泥鳅",
+      "mode": "bottom",
+      "profile": "底栖短促",
+      "upper_multiplier": 0.9,
+      "valuable_kg": 0.0153846153846154,
+      "trophy_kg": 0.2,
+      "super_kg": 0.25,
+      "max_kg": 0.598
+    },
+    "ruffe_n": {
+      "name": "长吻梅花鲈",
+      "mode": "bottom",
+      "profile": "底栖短促",
+      "upper_multiplier": 1,
+      "valuable_kg": 0.0192307692307692,
+      "trophy_kg": 0.25,
+      "super_kg": 0.35,
+      "max_kg": 0.894
+    },
+    "dace": {
+      "name": "雅罗鱼",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.0192307692307692,
+      "trophy_kg": 0.25,
+      "super_kg": 0.39,
+      "max_kg": 0.896
+    },
+    "gudgeon": {
+      "name": "常见鮈鱼",
+      "mode": "bottom",
+      "profile": "底栖短促",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.00769230769230769,
+      "trophy_kg": 0.1,
+      "super_kg": 0.16,
+      "max_kg": 0.398
+    },
+    "freshwater_mussel": {
+      "name": "珠蚌",
+      "mode": "bottom",
+      "profile": "轻型拾取",
+      "upper_multiplier": 0.25,
+      "valuable_kg": 0.0146153846153846,
+      "trophy_kg": 0.19,
+      "super_kg": 0.28,
+      "max_kg": 0.698
+    },
+    "dreissena": {
+      "name": "河斑马纹贻贝",
+      "mode": "bottom",
+      "profile": "轻型拾取",
+      "upper_multiplier": 0.25,
+      "valuable_kg": 0.0115384615384615,
+      "trophy_kg": 0.15,
+      "super_kg": 0.21,
+      "max_kg": 0.498
+    },
+    "crawfish": {
+      "name": "河螯虾",
+      "mode": "bottom",
+      "profile": "蟹类拖拽",
+      "upper_multiplier": 0.5,
+      "valuable_kg": 0.0153846153846154,
+      "trophy_kg": 0.2,
+      "super_kg": 0.33,
+      "max_kg": 0.798
+    },
+    "c_nase": {
+      "name": "大鼻软口鱼",
+      "mode": "lure",
+      "profile": "流水冲刺",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.0615384615384615,
+      "trophy_kg": 0.8,
+      "super_kg": 1.3,
+      "max_kg": 3.19
+    },
+    "wa_bream": {
+      "name": "白眼欧鳊",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.0461538461538461,
+      "trophy_kg": 0.6,
+      "super_kg": 0.9,
+      "max_kg": 2.184
+    },
+    "b_bream": {
+      "name": "上口欧鳊",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.0576923076923077,
+      "trophy_kg": 0.75,
+      "super_kg": 1.1,
+      "max_kg": 2.586
+    },
+    "barsch": {
+      "name": "俄罗斯梭吻鲈",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 0.107692307692308,
+      "trophy_kg": 1.4,
+      "super_kg": 2.2,
+      "max_kg": 4.99
+    },
+    "asp": {
+      "name": "赤梢鱼",
+      "mode": "lure",
+      "profile": "流水冲刺",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 0.615384615384615,
+      "trophy_kg": 8,
+      "super_kg": 13,
+      "max_kg": 29.928
+    },
+    "burbot": {
+      "name": "江鳕",
+      "mode": "bottom",
+      "profile": "海底重压",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.692307692307692,
+      "trophy_kg": 9,
+      "super_kg": 14,
+      "max_kg": 35.99
+    },
+    "e.pikeperch": {
+      "name": "梭鲈鱼",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 0.615384615384615,
+      "trophy_kg": 8,
+      "super_kg": 12,
+      "max_kg": 31.94
+    },
+    "chartus_kuoriius": {
+      "name": "廓里湖红点鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.5,
+      "valuable_kg": 1.69230769230769,
+      "trophy_kg": 22,
+      "super_kg": 30,
+      "max_kg": 79.866
+    },
+    "gc_smelt": {
+      "name": "湖鳟鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.769230769230769,
+      "trophy_kg": 10,
+      "super_kg": 15,
+      "max_kg": 35.99
+    },
+    "sevan_trout": {
+      "name": "塞凡湖鳟",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.692307692307692,
+      "trophy_kg": 9,
+      "super_kg": 15,
+      "max_kg": 35.536
+    },
+    "riv_rb_trout": {
+      "name": "虹鳟",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.769230769230769,
+      "trophy_kg": 10,
+      "super_kg": 13,
+      "max_kg": 31.964
+    },
+    "sig_kuor": {
+      "name": "廓里湖白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.269230769230769,
+      "trophy_kg": 3.5,
+      "super_kg": 5,
+      "max_kg": 11.98
+    },
+    "vendace": {
+      "name": "欧白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1,
+      "valuable_kg": 0.0384615384615385,
+      "trophy_kg": 0.5,
+      "super_kg": 0.8,
+      "max_kg": 1.996
+    },
+    "a_char": {
+      "name": "北极红点鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.846153846153846,
+      "trophy_kg": 11,
+      "super_kg": 16,
+      "max_kg": 39.902
+    },
+    "salvel_l": {
+      "name": "美洲红点鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.384615384615385,
+      "trophy_kg": 5,
+      "super_kg": 7.6,
+      "max_kg": 19.964
+    },
+    "riv_brown_trout": {
+      "name": "鳟鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 5,
+      "max_kg": 13.968
+    },
+    "a_grayling": {
+      "name": "茴鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 0.246153846153846,
+      "trophy_kg": 3.2,
+      "super_kg": 5.5,
+      "max_kg": 11.998
+    },
+    "peled": {
+      "name": "高白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.976
+    },
+    "golyan": {
+      "name": "湖鱥",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.00769230769230769,
+      "trophy_kg": 0.1,
+      "super_kg": 0.16,
+      "max_kg": 0.398
+    },
+    "b_carp": {
+      "name": "黑鲩",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 2.15384615384615,
+      "trophy_kg": 28,
+      "super_kg": 40,
+      "max_kg": 98.486
+    },
+    "sig_ostr": {
+      "name": "奥斯特罗格白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.406
+    },
+    "eel": {
+      "name": "鳗鱼",
+      "mode": "bottom",
+      "profile": "缠绕型",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 7.5,
+      "max_kg": 17.978
+    },
+    "g_carp": {
+      "name": "草鱼",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 2.15384615384615,
+      "trophy_kg": 28,
+      "super_kg": 40,
+      "max_kg": 99.982
+    },
+    "a_salmon": {
+      "name": "大西洋鲑鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 3,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 38,
+      "max_kg": 91.588
+    },
+    "l_salmon": {
+      "name": "拉多加鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.6,
+      "valuable_kg": 1.07692307692308,
+      "trophy_kg": 14,
+      "super_kg": 20,
+      "max_kg": 49.872
+    },
+    "v_bream": {
+      "name": "文鳊",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.115384615384615,
+      "trophy_kg": 1.5,
+      "super_kg": 2.4,
+      "max_kg": 5.99
+    },
+    "osetr_balt": {
+      "name": "波罗的海鲟鱼",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 2.9,
+      "valuable_kg": 15.3846153846154,
+      "trophy_kg": 200,
+      "super_kg": 300,
+      "max_kg": 650.548
+    },
+    "sig": {
+      "name": "沃尔霍夫白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 7,
+      "max_kg": 15.086
+    },
+    "palia_kr": {
+      "name": "黑口红点鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4.5,
+      "max_kg": 11.946
+    },
+    "stickleback_threesp": {
+      "name": "三刺鱼",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.00538461538461539,
+      "trophy_kg": 0.07,
+      "super_kg": 0.09,
+      "max_kg": 0.198
+    },
+    "sig_vouksa": {
+      "name": "武克希白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 5,
+      "max_kg": 11.806
+    },
+    "ripus": {
+      "name": "拉多加白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.0923076923076923,
+      "trophy_kg": 1.2,
+      "super_kg": 1.7,
+      "max_kg": 3.996
+    },
+    "e_smelt": {
+      "name": "胡瓜鱼",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.01,
+      "trophy_kg": 0.13,
+      "super_kg": 0.2,
+      "max_kg": 0.498
+    },
+    "sig_valaam": {
+      "name": "瓦拉姆白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.115384615384615,
+      "trophy_kg": 1.5,
+      "super_kg": 2.5,
+      "max_kg": 5.554
+    },
+    "palia_lud": {
+      "name": "粗壮红点鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.384615384615385,
+      "trophy_kg": 5,
+      "super_kg": 7.6,
+      "max_kg": 19.758
+    },
+    "sig_ludoga": {
+      "name": "莱芒湖白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 5,
+      "max_kg": 11.984
+    },
+    "n_carp": {
+      "name": "无鳞鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 45,
+      "max_kg": 119.862
+    },
+    "alb_barbel": {
+      "name": "白化鲃鱼",
+      "mode": "lure",
+      "profile": "流水冲刺",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 0.615384615384615,
+      "trophy_kg": 8,
+      "super_kg": 12,
+      "max_kg": 28.998
+    },
+    "g_carp_albino": {
+      "name": "白化草鱼",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 2.15384615384615,
+      "trophy_kg": 28,
+      "super_kg": 40,
+      "max_kg": 96.356
+    },
+    "c_barbel": {
+      "name": "常见鲃鱼",
+      "mode": "lure",
+      "profile": "流水冲刺",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 0.615384615384615,
+      "trophy_kg": 8,
+      "super_kg": 12,
+      "max_kg": 29.876
+    },
+    "r_sturgeon": {
+      "name": "俄罗斯鲟",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 2.8,
+      "valuable_kg": 3.84615384615385,
+      "trophy_kg": 50,
+      "super_kg": 100,
+      "max_kg": 256.36
+    },
+    "bh_carp": {
+      "name": "鳙鱼",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 45,
+      "max_kg": 119.938
+    },
+    "s_carp": {
+      "name": "鲢鱼",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 99.082
+    },
+    "rudd": {
+      "name": "红鳍鱼",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.115384615384615,
+      "trophy_kg": 1.5,
+      "super_kg": 2,
+      "max_kg": 4.918
+    },
+    "common_carp": {
+      "name": "三花鲤鱼",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 35,
+      "max_kg": 99.99
+    },
+    "sabrefish": {
+      "name": "欧飘鱼",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.2,
+      "valuable_kg": 0.115384615384615,
+      "trophy_kg": 1.5,
+      "super_kg": 2,
+      "max_kg": 4.97
+    },
+    "sterlet": {
+      "name": "小体鲟",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.692307692307692,
+      "trophy_kg": 9,
+      "super_kg": 14,
+      "max_kg": 32.138
+    },
+    "c_lamprey": {
+      "name": "里海七鳃鳗",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.5,
+      "valuable_kg": 0.0115384615384615,
+      "trophy_kg": 0.15,
+      "super_kg": 0.2,
+      "max_kg": 0.264
+    },
+    "beluga": {
+      "name": "欧洲鳇",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 3,
+      "valuable_kg": 38.4615384615385,
+      "trophy_kg": 500,
+      "super_kg": 1000,
+      "max_kg": 2444.326
+    },
+    "p_sturgeon": {
+      "name": "波斯鲟",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 2.9,
+      "valuable_kg": 7.69230769230769,
+      "trophy_kg": 100,
+      "super_kg": 150,
+      "max_kg": 383
+    },
+    "w_catfish_a": {
+      "name": "白化鲇鱼",
+      "mode": "bottom",
+      "profile": "鲶鱼耐力",
+      "upper_multiplier": 3,
+      "valuable_kg": 7.69230769230769,
+      "trophy_kg": 100,
+      "super_kg": 200,
+      "max_kg": 321.398
+    },
+    "st_sturgeon": {
+      "name": "闪光鲟",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 2.8,
+      "valuable_kg": 3.84615384615385,
+      "trophy_kg": 50,
+      "super_kg": 70,
+      "max_kg": 159.654
+    },
+    "osetr_ship": {
+      "name": "裸腹鲟",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 2.7,
+      "valuable_kg": 3.84615384615385,
+      "trophy_kg": 50,
+      "super_kg": 70,
+      "max_kg": 149.166
+    },
+    "k_salmon": {
+      "name": "里海鲑鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.8,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 50,
+      "max_kg": 106.882
+    },
+    "bl_buffalo": {
+      "name": "黑牛胭脂鱼",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.15384615384615,
+      "trophy_kg": 15,
+      "super_kg": 20,
+      "max_kg": 49.816
+    },
+    "kutum": {
+      "name": "库图拟鲤",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.384615384615385,
+      "trophy_kg": 5,
+      "super_kg": 7,
+      "max_kg": 15.988
+    },
+    "b_herring": {
+      "name": "勃氏西鲱",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 1,
+      "valuable_kg": 0.0538461538461538,
+      "trophy_kg": 0.7,
+      "super_kg": 1,
+      "max_kg": 2.22
+    },
+    "sh_barbel": {
+      "name": "短头梭鲃",
+      "mode": "lure",
+      "profile": "流水冲刺",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 1,
+      "trophy_kg": 13,
+      "super_kg": 18,
+      "max_kg": 41.994
+    },
+    "e_bream": {
+      "name": "东方欧鳊",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.5,
+      "valuable_kg": 0.338461538461538,
+      "trophy_kg": 4.4,
+      "super_kg": 7,
+      "max_kg": 15.99
+    },
+    "buffalo": {
+      "name": "大口水牛鱼",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.15384615384615,
+      "trophy_kg": 15,
+      "super_kg": 20,
+      "max_kg": 49.996
+    },
+    "stickleback_ss": {
+      "name": "平腹多刺魚",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.00538461538461539,
+      "trophy_kg": 0.07,
+      "super_kg": 0.09,
+      "max_kg": 0.198
+    },
+    "k_herring": {
+      "name": "黑背西鲱",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 1,
+      "valuable_kg": 0.0923076923076923,
+      "trophy_kg": 1.2,
+      "super_kg": 1.7,
+      "max_kg": 3.986
+    },
+    "shemaya": {
+      "name": "拟鲌",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.0461538461538461,
+      "trophy_kg": 0.6,
+      "super_kg": 0.9,
+      "max_kg": 2.198
+    },
+    "wfish": {
+      "name": "白鲑鱼",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 1.15384615384615,
+      "trophy_kg": 15,
+      "super_kg": 25,
+      "max_kg": 59.872
+    },
+    "vobla": {
+      "name": "里海拟鲤",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.3,
+      "valuable_kg": 0.0384615384615385,
+      "trophy_kg": 0.5,
+      "super_kg": 0.8,
+      "max_kg": 1.998
+    },
+    "c_herring": {
+      "name": "里海西鲱",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 1,
+      "valuable_kg": 0.0192307692307692,
+      "trophy_kg": 0.25,
+      "super_kg": 0.34,
+      "max_kg": 0.794
+    },
+    "taimen": {
+      "name": "哲罗鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 3,
+      "valuable_kg": 3.84615384615385,
+      "trophy_kg": 50,
+      "super_kg": 80,
+      "max_kg": 199.154
+    },
+    "zs_grayling": {
+      "name": "北极茴鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 0.153846153846154,
+      "trophy_kg": 2,
+      "super_kg": 2.5,
+      "max_kg": 5.98
+    },
+    "sig_p": {
+      "name": "驼背白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.346153846153846,
+      "trophy_kg": 4.5,
+      "super_kg": 6,
+      "max_kg": 13.572
+    },
+    "l_sturgeon": {
+      "name": "拉多加鲟",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 2.6,
+      "valuable_kg": 4.61538461538461,
+      "trophy_kg": 60,
+      "super_kg": null,
+      "max_kg": 176.6,
+      "threshold_note": "原蓝冠9999.999 kg超过最大176.6 kg，蓝冠标定不可用；按实际合法鱼重仍可计算。"
+    },
+    "sv_sig": {
+      "name": "斯维里河白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.269230769230769,
+      "trophy_kg": 3.5,
+      "super_kg": 5,
+      "max_kg": 9.532
+    },
+    "sig_black": {
+      "name": "黑白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.269230769230769,
+      "trophy_kg": 3.5,
+      "super_kg": 5,
+      "max_kg": 11.992
+    },
+    "sig_o_l": {
+      "name": "拉多加湖湖泊白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.428
+    },
+    "b_omul": {
+      "name": "贝加尔白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.461538461538462,
+      "trophy_kg": 6,
+      "super_kg": 7,
+      "max_kg": 18.832
+    },
+    "lampris_g": {
+      "name": "斑点月鱼",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2,
+      "valuable_kg": 10.7692307692308,
+      "trophy_kg": 140,
+      "super_kg": 200,
+      "max_kg": 537.06
+    },
+    "x_gladius": {
+      "name": "剑鱼",
+      "mode": "sea",
+      "profile": "海洋高速",
+      "upper_multiplier": 3.3,
+      "valuable_kg": 23.0769230769231,
+      "trophy_kg": 300,
+      "super_kg": 450,
+      "max_kg": 1287.602
+    },
+    "himant_g": {
+      "name": "多指鞭冠𩽾𩾌",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.538461538461538,
+      "trophy_kg": 7,
+      "super_kg": 10,
+      "max_kg": 18.788
+    },
+    "cetorhinus_m": {
+      "name": "姥鲨",
+      "mode": "sea",
+      "profile": "重型耐力",
+      "upper_multiplier": 3.2,
+      "valuable_kg": 100,
+      "trophy_kg": 1300,
+      "super_kg": 2500,
+      "max_kg": 6270.408
+    },
+    "thynnus_t": {
+      "name": "北方蓝鳍金枪鱼",
+      "mode": "sea",
+      "profile": "海洋高速",
+      "upper_multiplier": 3.3,
+      "valuable_kg": 19.2307692307692,
+      "trophy_kg": 250,
+      "super_kg": 400,
+      "max_kg": 1104.28
+    },
+    "c_anguineus": {
+      "name": "皱鳃鲨",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2.8,
+      "valuable_kg": 3.84615384615385,
+      "trophy_kg": 50,
+      "super_kg": 70,
+      "max_kg": 189.014
+    },
+    "somniosus_m": {
+      "name": "小头睡鲨",
+      "mode": "sea",
+      "profile": "重型耐力",
+      "upper_multiplier": 3.1,
+      "valuable_kg": 46.1538461538462,
+      "trophy_kg": 600,
+      "super_kg": 900,
+      "max_kg": 2189.402
+    },
+    "b_scabbardfish": {
+      "name": "黑等鳍叉尾带鱼",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.2,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 5.5,
+      "max_kg": 11.736
+    },
+    "macrourus_b": {
+      "name": "北大西洋长尾鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.2,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.482
+    },
+    "rk_crab": {
+      "name": "帝王蟹",
+      "mode": "sea",
+      "profile": "蟹类拖拽",
+      "upper_multiplier": 1.3,
+      "valuable_kg": 0.576923076923077,
+      "trophy_kg": 7.5,
+      "super_kg": 9,
+      "max_kg": 25.842
+    },
+    "lophius_p": {
+      "name": "钓𩽾𩾌",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 2.69230769230769,
+      "trophy_kg": 35,
+      "super_kg": 45,
+      "max_kg": 119.788
+    },
+    "centroloph_n": {
+      "name": "黑长鲳",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 1.84615384615385,
+      "trophy_kg": 24,
+      "super_kg": 29,
+      "max_kg": 79.86
+    },
+    "halibut_b": {
+      "name": "马舌鲽",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2.3,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 32,
+      "max_kg": 89.762
+    },
+    "m_molva": {
+      "name": "魣鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 40,
+      "max_kg": 99.948
+    },
+    "ambl_h": {
+      "name": "极北鳐",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 0.615384615384615,
+      "trophy_kg": 8,
+      "super_kg": 10,
+      "max_kg": 25.994
+    },
+    "lamna_n": {
+      "name": "鼠鲨",
+      "mode": "sea",
+      "profile": "海洋高速",
+      "upper_multiplier": 2.9,
+      "valuable_kg": 10.7692307692308,
+      "trophy_kg": 140,
+      "super_kg": 190,
+      "max_kg": 456.844
+    },
+    "ed_crab": {
+      "name": "食用蟹",
+      "mode": "sea",
+      "profile": "蟹类拖拽",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.138461538461538,
+      "trophy_kg": 1.8,
+      "super_kg": 2.2,
+      "max_kg": 5.978
+    },
+    "alfonsino": {
+      "name": "十指金眼鲷",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.5,
+      "valuable_kg": 0.692307692307692,
+      "trophy_kg": 9,
+      "super_kg": 12,
+      "max_kg": 29.324
+    },
+    "meagre": {
+      "name": "大西洋白姑鱼",
+      "mode": "sea",
+      "profile": "海洋高速",
+      "upper_multiplier": 2.7,
+      "valuable_kg": 5,
+      "trophy_kg": 65,
+      "super_kg": 90,
+      "max_kg": 217.998
+    },
+    "polyprion": {
+      "name": "石斑鱼",
+      "mode": "sea",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.6,
+      "valuable_kg": 4.61538461538461,
+      "trophy_kg": 60,
+      "super_kg": 75,
+      "max_kg": 199.52
+    },
+    "lycodes_e": {
+      "name": "伊氏狼绵鳚",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.5,
+      "valuable_kg": 0.192307692307692,
+      "trophy_kg": 2.5,
+      "super_kg": 3.3,
+      "max_kg": 7.54
+    },
+    "d_zubatka": {
+      "name": "小齿狼鱼",
+      "mode": "sea",
+      "profile": "甩头型",
+      "upper_multiplier": 2.3,
+      "valuable_kg": 1,
+      "trophy_kg": 13,
+      "super_kg": 17,
+      "max_kg": 39.978
+    },
+    "conger": {
+      "name": "欧洲康吉鳗",
+      "mode": "sea",
+      "profile": "缠绕型",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 4.61538461538461,
+      "trophy_kg": 60,
+      "super_kg": 75,
+      "max_kg": 198.938
+    },
+    "piksha": {
+      "name": "黑线鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.846153846153846,
+      "trophy_kg": 11,
+      "super_kg": 13,
+      "max_kg": 33.998
+    },
+    "sebastes_n": {
+      "name": "北海平鲉",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 0.692307692307692,
+      "trophy_kg": 9,
+      "super_kg": 11,
+      "max_kg": 29.9
+    },
+    "menek": {
+      "name": "单鳍鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 1.38461538461538,
+      "trophy_kg": 18,
+      "super_kg": 24,
+      "max_kg": 59.998
+    },
+    "pinagor": {
+      "name": "圆鳍鱼",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.461538461538462,
+      "trophy_kg": 6,
+      "super_kg": 7.5,
+      "max_kg": 18.92
+    },
+    "turbot": {
+      "name": "大菱鲆",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 1.07692307692308,
+      "trophy_kg": 14,
+      "super_kg": 18,
+      "max_kg": 49.91
+    },
+    "sea_kambala": {
+      "name": "鲽鱼",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.346153846153846,
+      "trophy_kg": 4.5,
+      "super_kg": 5.5,
+      "max_kg": 13.998
+    },
+    "p_zubatka": {
+      "name": "大西洋狼鳚",
+      "mode": "sea",
+      "profile": "甩头型",
+      "upper_multiplier": 2.3,
+      "valuable_kg": 1.11538461538462,
+      "trophy_kg": 14.5,
+      "super_kg": 19,
+      "max_kg": 47.992
+    },
+    "halibut_w": {
+      "name": "庸鲽",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2.8,
+      "valuable_kg": 11.5384615384615,
+      "trophy_kg": 150,
+      "super_kg": 220,
+      "max_kg": 636.818
+    },
+    "merluza": {
+      "name": "欧洲无须鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 0.692307692307692,
+      "trophy_kg": 9,
+      "super_kg": 12,
+      "max_kg": 29.992
+    },
+    "sebastes_m": {
+      "name": "尖吻平鲉",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.423076923076923,
+      "trophy_kg": 5.5,
+      "super_kg": 7,
+      "max_kg": 17.994
+    },
+    "makrel": {
+      "name": "大西洋鲭",
+      "mode": "sea",
+      "profile": "海洋高速",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 0.153846153846154,
+      "trophy_kg": 2,
+      "super_kg": 2.8,
+      "max_kg": 6.996
+    },
+    "atl_herring": {
+      "name": "大西洋鲱",
+      "mode": "sea",
+      "profile": "小鱼型",
+      "upper_multiplier": 1,
+      "valuable_kg": 0.0615384615384615,
+      "trophy_kg": 0.8,
+      "super_kg": 1,
+      "max_kg": 2.396
+    },
+    "atl_cod": {
+      "name": "大西洋鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 3.84615384615385,
+      "trophy_kg": 50,
+      "super_kg": 65,
+      "max_kg": 199.976
+    },
+    "katran": {
+      "name": "白斑角鲨",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2.6,
+      "valuable_kg": 0.538461538461538,
+      "trophy_kg": 7,
+      "super_kg": 10,
+      "max_kg": 23.996
+    },
+    "merlang": {
+      "name": "牙鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.5,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.988
+    },
+    "c_squid": {
+      "name": "欧洲鱿鱼",
+      "mode": "sea",
+      "profile": "鱿鱼脉冲",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.153846153846154,
+      "trophy_kg": 2,
+      "super_kg": 2.4,
+      "max_kg": 5.998
+    },
+    "m_scorpius": {
+      "name": "短角大杜父鱼",
+      "mode": "sea",
+      "profile": "底栖短促",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.996
+    },
+    "s_saurus": {
+      "name": "竹刀鱼",
+      "mode": "sea",
+      "profile": "小鱼型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.0461538461538461,
+      "trophy_kg": 0.6,
+      "super_kg": 0.75,
+      "max_kg": 1.998
+    },
+    "poutassou": {
+      "name": "蓝鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.2,
+      "valuable_kg": 0.0692307692307692,
+      "trophy_kg": 0.9,
+      "super_kg": 1.2,
+      "max_kg": 2.996
+    },
+    "sardina_p": {
+      "name": "沙丁鱼",
+      "mode": "sea",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.0138461538461538,
+      "trophy_kg": 0.18,
+      "super_kg": 0.24,
+      "max_kg": 0.598
+    },
+    "ambl_r": {
+      "name": "钝头鳐",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 0.846153846153846,
+      "trophy_kg": 11,
+      "super_kg": 14,
+      "max_kg": 35.774
+    },
+    "coalfish": {
+      "name": "绿青鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.46153846153846,
+      "trophy_kg": 19,
+      "super_kg": 25,
+      "max_kg": 63.996
+    },
+    "molva": {
+      "name": "蓝魣鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 35,
+      "max_kg": 89.97
+    },
+    "m_zubatka": {
+      "name": "花狼鱼",
+      "mode": "sea",
+      "profile": "甩头型",
+      "upper_multiplier": 2.3,
+      "valuable_kg": 1.30769230769231,
+      "trophy_kg": 17,
+      "super_kg": 22,
+      "max_kg": 55.984
+    },
+    "zoarces_v": {
+      "name": "绵鳚",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.0692307692307692,
+      "trophy_kg": 0.9,
+      "super_kg": 1.3,
+      "max_kg": 2.994
+    },
+    "red_fish": {
+      "name": "海平鲉",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.996
+    },
+    "pollachius": {
+      "name": "青鳕",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 0.846153846153846,
+      "trophy_kg": 11,
+      "super_kg": 14,
+      "max_kg": 35.984
+    },
+    "lh_kambala": {
+      "name": "长吻黄盖鲽",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.996
+    },
+    "hippoglos_p": {
+      "name": "长拟庸鲽",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 5,
+      "max_kg": 12.98
+    },
+    "chimaera": {
+      "name": "大西洋银鲛",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.115384615384615,
+      "trophy_kg": 1.5,
+      "super_kg": 2,
+      "max_kg": 4.014
+    },
+    "chlamys_isl": {
+      "name": "冰岛海扇蛤",
+      "mode": "sea",
+      "profile": "轻型拾取",
+      "upper_multiplier": 0.35,
+      "valuable_kg": 0.0269230769230769,
+      "trophy_kg": 0.35,
+      "super_kg": 0.45,
+      "max_kg": 1.19
+    },
+    "ostrea_ed": {
+      "name": "牡蛎",
+      "mode": "sea",
+      "profile": "轻型拾取",
+      "upper_multiplier": 0.2,
+      "valuable_kg": 0.0230769230769231,
+      "trophy_kg": 0.3,
+      "super_kg": 0.37,
+      "max_kg": 0.994
+    },
+    "mytilus_ed": {
+      "name": "贻贝",
+      "mode": "sea",
+      "profile": "轻型拾取",
+      "upper_multiplier": 0.25,
+      "valuable_kg": 0.01,
+      "trophy_kg": 0.13,
+      "super_kg": 0.15,
+      "max_kg": 0.396
+    },
+    "lycodes_s": {
+      "name": "半裸狼绵鳚",
+      "mode": "sea",
+      "profile": "海底重压",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.0923076923076923,
+      "trophy_kg": 1.2,
+      "super_kg": 1.5,
+      "max_kg": 3.956
+    },
+    "ch_beluga": {
+      "name": "黑海欧洲鰉",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 3,
+      "valuable_kg": 38.4615384615385,
+      "trophy_kg": 500,
+      "super_kg": 1000,
+      "max_kg": 1453.028
+    },
+    "u_lamprey": {
+      "name": "乌克兰七鳃鳗",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.3,
+      "valuable_kg": 0.00538461538461539,
+      "trophy_kg": 0.07,
+      "super_kg": 0.09,
+      "max_kg": 0.172
+    },
+    "vyrezub": {
+      "name": "黑库图拟鲤",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.423076923076923,
+      "trophy_kg": 5.5,
+      "super_kg": 7.5,
+      "max_kg": 17.97
+    },
+    "pumps_sunfish": {
+      "name": "驼背太阳鱼",
+      "mode": "bottom",
+      "profile": "甩头型",
+      "upper_multiplier": 1.5,
+      "valuable_kg": 0.0346153846153846,
+      "trophy_kg": 0.45,
+      "super_kg": 0.6,
+      "max_kg": 1.384
+    },
+    "shemaya_cha": {
+      "name": "黑海欧白鱼",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.3,
+      "valuable_kg": 0.0384615384615385,
+      "trophy_kg": 0.5,
+      "super_kg": 0.7,
+      "max_kg": 1.598
+    },
+    "cha_herring": {
+      "name": "长体西鲱",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 1,
+      "valuable_kg": 0.05,
+      "trophy_kg": 0.65,
+      "super_kg": 0.9,
+      "max_kg": 2.198
+    },
+    "tiulka": {
+      "name": "棱鲱",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.6,
+      "valuable_kg": 0.00184615384615385,
+      "trophy_kg": 0.024,
+      "super_kg": 0.028,
+      "max_kg": 0.058
+    },
+    "taran": {
+      "name": "亚速海拟鲤",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.1,
+      "trophy_kg": 1.3,
+      "super_kg": 1.8,
+      "max_kg": 3.996
+    },
+    "bs_salmon": {
+      "name": "隆头鳟",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.6,
+      "valuable_kg": 1.07692307692308,
+      "trophy_kg": 14,
+      "super_kg": 20,
+      "max_kg": 48.38
+    },
+    "n_carp_ghost": {
+      "name": "无鳞鲤 （人面鲤）",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 45,
+      "max_kg": 111.144
+    },
+    "n_carp_albino": {
+      "name": "无鳞鲤（白化）",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 45,
+      "max_kg": 96.564
+    },
+    "m_carp_ghost": {
+      "name": "镜鲤（人面鲤）",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 99.984
+    },
+    "m_carp_albino": {
+      "name": "镜鲤（白化）",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 96.45
+    },
+    "carp_red": {
+      "name": "匈红鲤(鳞鲤)",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.53846153846154,
+      "trophy_kg": 20,
+      "super_kg": 30,
+      "max_kg": 79.984
+    },
+    "m_carp_red": {
+      "name": "匈红鲤（镜鲤）",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 96.96
+    },
+    "carp_albino": {
+      "name": "鳞鲤(白化)",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.53846153846154,
+      "trophy_kg": 20,
+      "super_kg": 30,
+      "max_kg": 79.542
+    },
+    "l_carp_ghost": {
+      "name": "带形镜鲤(人面鲤)",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 97.78
+    },
+    "l_carp_albino": {
+      "name": "带形镜鲤(白化)",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 94.666
+    },
+    "r_carp_ghost": {
+      "name": "框形镜鲤（人面鲤）",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 97.312
+    },
+    "r_carp_albino": {
+      "name": "框形镜鲤（白化）",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 72.868
+    },
+    "carp_ghost": {
+      "name": "鳞鲤(人面鲤)",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.53846153846154,
+      "trophy_kg": 20,
+      "super_kg": 30,
+      "max_kg": 79.99
+    },
+    "r_carp": {
+      "name": "框形镜鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 99.998
+    },
+    "l_carp": {
+      "name": "带形镜鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 40,
+      "max_kg": 99.858
+    },
+    "s_lamprey": {
+      "name": "黑尾叉牙七鳃鳗",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.3,
+      "valuable_kg": 0.00307692307692308,
+      "trophy_kg": 0.04,
+      "super_kg": 0.045,
+      "max_kg": 0.078
+    },
+    "zs_sturgeon": {
+      "name": "东西伯利亚鲟",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 2.9,
+      "valuable_kg": 7.69230769230769,
+      "trophy_kg": 100,
+      "super_kg": 150,
+      "max_kg": 388.546
+    },
+    "syb_sterlet": {
+      "name": "西伯利亚小体鲟",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.692307692307692,
+      "trophy_kg": 9,
+      "super_kg": 14,
+      "max_kg": 35.356
+    },
+    "a_omul": {
+      "name": "秋白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.854
+    },
+    "syb_vendace": {
+      "name": "小白鮭",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.0615384615384615,
+      "trophy_kg": 0.8,
+      "super_kg": 1.1,
+      "max_kg": 2.596
+    },
+    "chir": {
+      "name": "宽鼻白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.2,
+      "valuable_kg": 0.538461538461538,
+      "trophy_kg": 7,
+      "super_kg": 10,
+      "max_kg": 23.826
+    },
+    "os_grayling": {
+      "name": "东西伯利亚茴鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 0.153846153846154,
+      "trophy_kg": 2,
+      "super_kg": 2.5,
+      "max_kg": 5.986
+    },
+    "tugun": {
+      "name": "图冈白鲑",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.00461538461538461,
+      "trophy_kg": 0.06,
+      "super_kg": 0.07,
+      "max_kg": 0.158
+    },
+    "syb_elets": {
+      "name": "贝加尔雅罗鱼",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.0192307692307692,
+      "trophy_kg": 0.25,
+      "super_kg": 0.39,
+      "max_kg": 0.89
+    },
+    "lenok_o": {
+      "name": "细鳞鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.3,
+      "valuable_kg": 0.423076923076923,
+      "trophy_kg": 5.5,
+      "super_kg": 7,
+      "max_kg": 15.988
+    },
+    "muksun": {
+      "name": "穆松白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.461538461538462,
+      "trophy_kg": 6,
+      "super_kg": 9,
+      "max_kg": 23.88
+    },
+    "gorbusha": {
+      "name": "粉鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.6,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 10.984
+    },
+    "nelma": {
+      "name": "白北鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.7,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 30,
+      "max_kg": 63.088
+    },
+    "syb_roach": {
+      "name": "湖拟鲤",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.3,
+      "valuable_kg": 0.0461538461538461,
+      "trophy_kg": 0.6,
+      "super_kg": 0.7,
+      "max_kg": 1.598
+    },
+    "valyok": {
+      "name": "真柱白鲑",
+      "mode": "bottom",
+      "profile": "白鲑轻型",
+      "upper_multiplier": 1.1,
+      "valuable_kg": 0.0923076923076923,
+      "trophy_kg": 1.2,
+      "super_kg": 1.6,
+      "max_kg": 3.562
+    },
+    "bullhead_syb": {
+      "name": "西伯利亚杜父鱼",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.00346153846153846,
+      "trophy_kg": 0.045,
+      "super_kg": 0.055,
+      "max_kg": 0.118
+    },
+    "a_smelt": {
+      "name": "亚洲胡瓜鱼",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.0207692307692308,
+      "trophy_kg": 0.27,
+      "super_kg": 0.32,
+      "max_kg": 0.696
+    },
+    "a_catfish": {
+      "name": "花鲶",
+      "mode": "bottom",
+      "profile": "鲶鱼耐力",
+      "upper_multiplier": 2.3,
+      "valuable_kg": 0.384615384615385,
+      "trophy_kg": 5,
+      "super_kg": 7,
+      "max_kg": 15.824
+    },
+    "dr_char": {
+      "name": "黄斑红点鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.769230769230769,
+      "trophy_kg": 10,
+      "super_kg": 14,
+      "max_kg": 31.846
+    },
+    "syb_gudgeon": {
+      "name": "犬首鮈",
+      "mode": "bottom",
+      "profile": "底栖短促",
+      "upper_multiplier": 0.9,
+      "valuable_kg": 0.0115384615384615,
+      "trophy_kg": 0.15,
+      "super_kg": 0.2,
+      "max_kg": 0.456
+    },
+    "l_minnow": {
+      "name": "湖大吻鱥",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.00769230769230769,
+      "trophy_kg": 0.1,
+      "super_kg": 0.16,
+      "max_kg": 0.398
+    },
+    "barb_toni": {
+      "name": "董氏须鳅",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.005,
+      "trophy_kg": 0.065,
+      "super_kg": 0.08,
+      "max_kg": 0.198
+    },
+    "chavycha": {
+      "name": "大鳞麻哈鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.9,
+      "valuable_kg": 3.07692307692308,
+      "trophy_kg": 40,
+      "super_kg": 60,
+      "max_kg": 138.46
+    },
+    "onkor_m": {
+      "name": "马苏鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.5,
+      "trophy_kg": 6.5,
+      "super_kg": 8,
+      "max_kg": 21.806
+    },
+    "neiva": {
+      "name": "内维红点鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2,
+      "valuable_kg": 0.107692307692308,
+      "trophy_kg": 1.4,
+      "super_kg": 1.7,
+      "max_kg": 3.846
+    },
+    "kunja": {
+      "name": "白斑红点鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.769230769230769,
+      "trophy_kg": 10,
+      "super_kg": 14,
+      "max_kg": 31.63
+    },
+    "keta": {
+      "name": "大麻哈鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.7,
+      "valuable_kg": 0.615384615384615,
+      "trophy_kg": 8,
+      "super_kg": 10,
+      "max_kg": 23.996
+    },
+    "nerka": {
+      "name": "红大麻哈鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.7,
+      "valuable_kg": 0.346153846153846,
+      "trophy_kg": 4.5,
+      "super_kg": 6,
+      "max_kg": 13.946
+    },
+    "malma": {
+      "name": "花羔红点斑鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.576923076923077,
+      "trophy_kg": 7.5,
+      "super_kg": 10,
+      "max_kg": 23.982
+    },
+    "mikija": {
+      "name": "堪察加虹鳟",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.615384615384615,
+      "trophy_kg": 8,
+      "super_kg": 10,
+      "max_kg": 23.87
+    },
+    "golets_lev": {
+      "name": "莱文氏红点鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2,
+      "valuable_kg": 0.123076923076923,
+      "trophy_kg": 1.6,
+      "super_kg": 2.1,
+      "max_kg": 4.678
+    },
+    "chukuchan": {
+      "name": "亚口鱼",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.4,
+      "valuable_kg": 0.138461538461538,
+      "trophy_kg": 1.8,
+      "super_kg": 2.2,
+      "max_kg": 4.96
+    },
+    "kijuch": {
+      "name": "银鳟鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.6,
+      "valuable_kg": 0.423076923076923,
+      "trophy_kg": 5.5,
+      "super_kg": 7,
+      "max_kg": 15.98
+    },
+    "trib_h": {
+      "name": "珠星三块鱼",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 1.2,
+      "valuable_kg": 0.0923076923076923,
+      "trophy_kg": 1.2,
+      "super_kg": 1.5,
+      "max_kg": 3.598
+    },
+    "onkor_mg": {
+      "name": "马苏大麻哈鱼",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.384615384615385,
+      "trophy_kg": 5,
+      "super_kg": 6.5,
+      "max_kg": 15.974
+    },
+    "chan_m": {
+      "name": "蒙古红鲌",
+      "mode": "lure",
+      "profile": "流水冲刺",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 0.192307692307692,
+      "trophy_kg": 2.5,
+      "super_kg": 3.2,
+      "max_kg": 7.726
+    },
+    "lenok_t": {
+      "name": "图们江细鳞鲑",
+      "mode": "lure",
+      "profile": "鲑鳟连冲",
+      "upper_multiplier": 2.3,
+      "valuable_kg": 0.576923076923077,
+      "trophy_kg": 7.5,
+      "super_kg": 9,
+      "max_kg": 23.236
+    },
+    "fe_lamprey": {
+      "name": "雷氏七鳃鳗",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.3,
+      "valuable_kg": 0.00307692307692308,
+      "trophy_kg": 0.04,
+      "super_kg": 0.045,
+      "max_kg": 0.086
+    },
+    "trid_lamprey": {
+      "name": "叉牙楔齿七鳃鳗",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.3,
+      "valuable_kg": 0.00538461538461539,
+      "trophy_kg": 0.07,
+      "super_kg": 0.09,
+      "max_kg": 0.14
+    },
+    "kaluga": {
+      "name": "达氏鳇",
+      "mode": "bottom",
+      "profile": "重型耐力",
+      "upper_multiplier": 3,
+      "valuable_kg": 38.4615384615385,
+      "trophy_kg": 500,
+      "super_kg": 1000,
+      "max_kg": 1564.4
+    },
+    "stickleback_ninesp": {
+      "name": "九棘刺",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 0.8,
+      "valuable_kg": 0.00538461538461539,
+      "trophy_kg": 0.07,
+      "super_kg": 0.09,
+      "max_kg": 0.198
+    },
+    "din_l_carp": {
+      "name": "丁克斯带形鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 2.69230769230769,
+      "trophy_kg": 35,
+      "super_kg": 45,
+      "max_kg": 119.956
+    },
+    "din_m_carp": {
+      "name": "丁克斯镜鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 2.69230769230769,
+      "trophy_kg": 35,
+      "super_kg": 45,
+      "max_kg": 119.304
+    },
+    "din_n_carp": {
+      "name": "丁克斯无鳞鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.9,
+      "valuable_kg": 2.69230769230769,
+      "trophy_kg": 35,
+      "super_kg": 45,
+      "max_kg": 118.936
+    },
+    "kw_tench": {
+      "name": "库尔斯多夫丁鱥",
+      "mode": "bottom",
+      "profile": "温和型",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 6,
+      "max_kg": 14.996
+    },
+    "karasekarp": {
+      "name": "鲤鲫",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.996
+    },
+    "n_asagi": {
+      "name": "鸣海浅黄锦鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 32,
+      "max_kg": 78.468
+    },
+    "yotsushiro": {
+      "name": "四白锦鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 32,
+      "max_kg": 77.142
+    },
+    "kohaku": {
+      "name": "红白锦鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 32,
+      "max_kg": 79.886
+    },
+    "m_goshiki": {
+      "name": "圆点五色锦鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 32,
+      "max_kg": 78.674
+    },
+    "hi_utsri": {
+      "name": "绯写锦鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 32,
+      "max_kg": 78.99
+    },
+    "o_ogon": {
+      "name": "橙黄金锦鲤",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 1.8,
+      "valuable_kg": 1.92307692307692,
+      "trophy_kg": 25,
+      "super_kg": 32,
+      "max_kg": 79.782
+    },
+    "s_freaks": {
+      "name": "C2超级怪胎",
+      "mode": "bottom",
+      "profile": "鲤鱼耐力",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 40,
+      "max_kg": 99.64
+    },
+    "agar": {
+      "name": "鳄雀鳝",
+      "mode": "lure",
+      "profile": "伏击爆发",
+      "upper_multiplier": 2.9,
+      "valuable_kg": 5.38461538461539,
+      "trophy_kg": 70,
+      "super_kg": 100,
+      "max_kg": 177.682
+    },
+    "sgar": {
+      "name": "斑点雀鳝",
+      "mode": "lure",
+      "profile": "伏击爆发",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 7.81
+    },
+    "warm": {
+      "name": "太阳鱼",
+      "mode": "bottom",
+      "profile": "甩头型",
+      "upper_multiplier": 1.5,
+      "valuable_kg": 0.05,
+      "trophy_kg": 0.65,
+      "super_kg": 0.85,
+      "max_kg": 2.198
+    },
+    "white_crappie": {
+      "name": "白刺盖太阳鱼",
+      "mode": "bottom",
+      "profile": "甩头型",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.103846153846154,
+      "trophy_kg": 1.35,
+      "super_kg": 2,
+      "max_kg": 4.982
+    },
+    "b_gill": {
+      "name": "蓝鳃太阳鱼",
+      "mode": "bottom",
+      "profile": "甩头型",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 0.0923076923076923,
+      "trophy_kg": 1.2,
+      "super_kg": 1.7,
+      "max_kg": 4.398
+    },
+    "black_crappie": {
+      "name": "黑斑刺盖太阳鱼",
+      "mode": "bottom",
+      "profile": "甩头型",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.123076923076923,
+      "trophy_kg": 1.6,
+      "super_kg": 2.2,
+      "max_kg": 5.39
+    },
+    "resfish": {
+      "name": "小冠太阳鱼",
+      "mode": "bottom",
+      "profile": "甩头型",
+      "upper_multiplier": 1.6,
+      "valuable_kg": 0.130769230769231,
+      "trophy_kg": 1.7,
+      "super_kg": 2.3,
+      "max_kg": 5.796
+    },
+    "sm_bass": {
+      "name": "小口黑鲈",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4.1,
+      "max_kg": 10.976
+    },
+    "lm_b_bass": {
+      "name": "大口黑鲈",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.3,
+      "valuable_kg": 0.461538461538462,
+      "trophy_kg": 6,
+      "super_kg": 7.5,
+      "max_kg": 19.996
+    },
+    "ch_catfish": {
+      "name": "斑点叉尾鮰",
+      "mode": "bottom",
+      "profile": "鲶鱼耐力",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 1.07692307692308,
+      "trophy_kg": 14,
+      "super_kg": 20,
+      "max_kg": 51.922
+    },
+    "hs_bass": {
+      "name": "杂交条纹狼鲈",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.4,
+      "valuable_kg": 0.615384615384615,
+      "trophy_kg": 8,
+      "super_kg": 10,
+      "max_kg": 25.934
+    },
+    "s_bass": {
+      "name": "条纹狼鲈",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.6,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 45,
+      "max_kg": 115.386
+    },
+    "fwdrum": {
+      "name": "淡水石首鱼",
+      "mode": "bottom",
+      "profile": "海底重压",
+      "upper_multiplier": 1.7,
+      "valuable_kg": 1.03846153846154,
+      "trophy_kg": 13.5,
+      "super_kg": 19,
+      "max_kg": 49.296
+    },
+    "walleye": {
+      "name": "玻璃梭鲈",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 0.538461538461538,
+      "trophy_kg": 7,
+      "super_kg": 9,
+      "max_kg": 22.95
+    },
+    "bp_bass": {
+      "name": "眼点丽鱼",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.2,
+      "valuable_kg": 0.307692307692308,
+      "trophy_kg": 4,
+      "super_kg": 5.5,
+      "max_kg": 13.826
+    },
+    "g_shad": {
+      "name": "美洲真鰶",
+      "mode": "bottom",
+      "profile": "小鱼型",
+      "upper_multiplier": 1.2,
+      "valuable_kg": 0.0846153846153846,
+      "trophy_kg": 1.1,
+      "super_kg": 1.6,
+      "max_kg": 3.994
+    },
+    "wh_bass": {
+      "name": "金眼狼鲈",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 0.134615384615385,
+      "trophy_kg": 1.75,
+      "super_kg": 2.5,
+      "max_kg": 6.196
+    },
+    "fhcatfish": {
+      "name": "铲鮰",
+      "mode": "bottom",
+      "profile": "鲶鱼耐力",
+      "upper_multiplier": 2.7,
+      "valuable_kg": 2.30769230769231,
+      "trophy_kg": 30,
+      "super_kg": 45,
+      "max_kg": 117.494
+    },
+    "sp_bass": {
+      "name": "斑点黑鲈",
+      "mode": "lure",
+      "profile": "掠食冲刺",
+      "upper_multiplier": 2.1,
+      "valuable_kg": 0.230769230769231,
+      "trophy_kg": 3,
+      "super_kg": 4,
+      "max_kg": 9.702
+    }
+  }
+}

@@ -1,0 +1,416 @@
+{
+ "types": {
+  "ticket_boat_ahtuba_120": 1,
+  "ticket_boat_ahtuba_24": 1,
+  "ticket_boat_ahtuba_48": 1,
+  "ticket_boat_ahtuba_72": 1,
+  "ticket_boat_ahtuba_fast_120": 2,
+  "ticket_boat_ahtuba_fast_24": 2,
+  "ticket_boat_ahtuba_fast_48": 2,
+  "ticket_boat_ahtuba_fast_72": 2,
+  "ticket_boat_donetc_120": 1,
+  "ticket_boat_donetc_24": 1,
+  "ticket_boat_donetc_48": 1,
+  "ticket_boat_donetc_72": 1,
+  "ticket_boat_komar_120": 1,
+  "ticket_boat_komar_24": 1,
+  "ticket_boat_komar_48": 1,
+  "ticket_boat_komar_72": 1,
+  "ticket_boat_ladoga_120": 1,
+  "ticket_boat_ladoga_24": 1,
+  "ticket_boat_ladoga_2_120": 1,
+  "ticket_boat_ladoga_2_24": 1,
+  "ticket_boat_ladoga_2_2min": 1,
+  "ticket_boat_ladoga_2_48": 1,
+  "ticket_boat_ladoga_2_72": 1,
+  "ticket_boat_ladoga_2_fast_120": 2,
+  "ticket_boat_ladoga_2_fast_24": 2,
+  "ticket_boat_ladoga_2_fast_2min": 2,
+  "ticket_boat_ladoga_2_fast_48": 2,
+  "ticket_boat_ladoga_2_fast_72": 2,
+  "ticket_boat_ladoga_48": 1,
+  "ticket_boat_ladoga_72": 1,
+  "ticket_boat_ladoga_fast_120": 2,
+  "ticket_boat_ladoga_fast_24": 2,
+  "ticket_boat_ladoga_fast_48": 2,
+  "ticket_boat_ladoga_fast_72": 2,
+  "ticket_boat_losinoe_120": 1,
+  "ticket_boat_losinoe_24": 1,
+  "ticket_boat_losinoe_48": 1,
+  "ticket_boat_losinoe_72": 1,
+  "ticket_boat_norw_sea_a_120": 2,
+  "ticket_boat_norw_sea_a_24": 2,
+  "ticket_boat_norw_sea_a_2min": 2,
+  "ticket_boat_norw_sea_a_48": 2,
+  "ticket_boat_norw_sea_a_72": 2,
+  "ticket_boat_norw_sea_b_120": 1,
+  "ticket_boat_norw_sea_b_24": 1,
+  "ticket_boat_norw_sea_b_48": 1,
+  "ticket_boat_norw_sea_b_72": 1,
+  "ticket_boat_sura_120": 1,
+  "ticket_boat_sura_24": 1,
+  "ticket_boat_sura_48": 1,
+  "ticket_boat_sura_72": 1,
+  "ticket_boat_sura_fast_120": 2,
+  "ticket_boat_sura_fast_24": 2,
+  "ticket_boat_sura_fast_48": 2,
+  "ticket_boat_sura_fast_72": 2,
+  "ticket_boat_tunguska_120": 1,
+  "ticket_boat_tunguska_24": 1,
+  "ticket_boat_tunguska_48": 1,
+  "ticket_boat_tunguska_72": 1,
+  "ticket_boat_tunguska_fast_120": 2,
+  "ticket_boat_tunguska_fast_24": 2,
+  "ticket_boat_tunguska_fast_48": 2,
+  "ticket_boat_tunguska_fast_72": 2,
+  "ticket_boat_vii_120": 1,
+  "ticket_boat_vii_24": 1,
+  "ticket_boat_vii_48": 1,
+  "ticket_boat_vii_72": 1,
+  "ticket_boat_volh_120": 1,
+  "ticket_boat_volh_24": 1,
+  "ticket_boat_volh_2min": 1,
+  "ticket_boat_volh_48": 1,
+  "ticket_boat_volh_72": 1,
+  "ticket_boat_volh_fast_120": 2,
+  "ticket_boat_volh_fast_24": 2,
+  "ticket_boat_volh_fast_2min": 2,
+  "ticket_boat_volh_fast_48": 2,
+  "ticket_boat_volh_fast_72": 2,
+  "ticket_quad_carp_120": 4,
+  "ticket_quad_carp_24": 4,
+  "ticket_quad_carp_2min": 4,
+  "ticket_quad_carp_48": 4,
+  "ticket_quad_carp_72": 4
+ },
+ "layout": {
+  "ticket_boat_ahtuba_120": [
+   5,
+   6
+  ],
+  "ticket_boat_ahtuba_24": [
+   5,
+   6
+  ],
+  "ticket_boat_ahtuba_48": [
+   5,
+   6
+  ],
+  "ticket_boat_ahtuba_72": [
+   5,
+   6
+  ],
+  "ticket_boat_ahtuba_fast_120": [
+   5,
+   6
+  ],
+  "ticket_boat_ahtuba_fast_24": [
+   5,
+   6
+  ],
+  "ticket_boat_ahtuba_fast_48": [
+   5,
+   6
+  ],
+  "ticket_boat_ahtuba_fast_72": [
+   5,
+   6
+  ],
+  "ticket_boat_donetc_120": [
+   5,
+   6
+  ],
+  "ticket_boat_donetc_24": [
+   5,
+   6
+  ],
+  "ticket_boat_donetc_48": [
+   5,
+   6
+  ],
+  "ticket_boat_donetc_72": [
+   5,
+   6
+  ],
+  "ticket_boat_komar_120": [
+   5,
+   6
+  ],
+  "ticket_boat_komar_24": [
+   5,
+   6
+  ],
+  "ticket_boat_komar_48": [
+   5,
+   6
+  ],
+  "ticket_boat_komar_72": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_120": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_24": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_120": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_24": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_2min": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_48": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_72": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_fast_120": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_fast_24": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_fast_2min": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_fast_48": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_2_fast_72": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_48": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_72": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_fast_120": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_fast_24": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_fast_48": [
+   5,
+   6
+  ],
+  "ticket_boat_ladoga_fast_72": [
+   5,
+   6
+  ],
+  "ticket_boat_losinoe_120": [
+   5,
+   6
+  ],
+  "ticket_boat_losinoe_24": [
+   5,
+   6
+  ],
+  "ticket_boat_losinoe_48": [
+   5,
+   6
+  ],
+  "ticket_boat_losinoe_72": [
+   5,
+   6
+  ],
+  "ticket_boat_norw_sea_a_120": [
+   5,
+   6
+  ],
+  "ticket_boat_norw_sea_a_24": [
+   5,
+   6
+  ],
+  "ticket_boat_norw_sea_a_2min": [
+   5,
+   6
+  ],
+  "ticket_boat_norw_sea_a_48": [
+   5,
+   6
+  ],
+  "ticket_boat_norw_sea_a_72": [
+   5,
+   6
+  ],
+  "ticket_boat_norw_sea_b_120": [
+   5,
+   6
+  ],
+  "ticket_boat_norw_sea_b_24": [
+   5,
+   6
+  ],
+  "ticket_boat_norw_sea_b_48": [
+   5,
+   6
+  ],
+  "ticket_boat_norw_sea_b_72": [
+   5,
+   6
+  ],
+  "ticket_boat_sura_120": [
+   5,
+   6
+  ],
+  "ticket_boat_sura_24": [
+   5,
+   6
+  ],
+  "ticket_boat_sura_48": [
+   5,
+   6
+  ],
+  "ticket_boat_sura_72": [
+   5,
+   6
+  ],
+  "ticket_boat_sura_fast_120": [
+   5,
+   6
+  ],
+  "ticket_boat_sura_fast_24": [
+   5,
+   6
+  ],
+  "ticket_boat_sura_fast_48": [
+   5,
+   6
+  ],
+  "ticket_boat_sura_fast_72": [
+   5,
+   6
+  ],
+  "ticket_boat_tunguska_120": [
+   5,
+   6
+  ],
+  "ticket_boat_tunguska_24": [
+   5,
+   6
+  ],
+  "ticket_boat_tunguska_48": [
+   5,
+   6
+  ],
+  "ticket_boat_tunguska_72": [
+   5,
+   6
+  ],
+  "ticket_boat_tunguska_fast_120": [
+   5,
+   6
+  ],
+  "ticket_boat_tunguska_fast_24": [
+   5,
+   6
+  ],
+  "ticket_boat_tunguska_fast_48": [
+   5,
+   6
+  ],
+  "ticket_boat_tunguska_fast_72": [
+   5,
+   6
+  ],
+  "ticket_boat_vii_120": [
+   5,
+   6
+  ],
+  "ticket_boat_vii_24": [
+   5,
+   6
+  ],
+  "ticket_boat_vii_48": [
+   5,
+   6
+  ],
+  "ticket_boat_vii_72": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_120": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_24": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_2min": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_48": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_72": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_fast_120": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_fast_24": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_fast_2min": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_fast_48": [
+   5,
+   6
+  ],
+  "ticket_boat_volh_fast_72": [
+   5,
+   6
+  ],
+  "ticket_quad_carp_120": [
+   5,
+   6
+  ],
+  "ticket_quad_carp_24": [
+   5,
+   6
+  ],
+  "ticket_quad_carp_2min": [
+   5,
+   6
+  ],
+  "ticket_quad_carp_48": [
+   5,
+   6
+  ],
+  "ticket_quad_carp_72": [
+   5,
+   6
+  ]
+ }
+}

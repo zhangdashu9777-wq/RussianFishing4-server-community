@@ -1,0 +1,177 @@
+{
+ "schema_version": 1,
+ "rental_preset_source": {
+  "kind": "local_server_preset",
+  "official_loadout": false,
+  "version": 1,
+  "description": "Locally selected functional starter rigs using real, supported item definitions. The client caches do not contain the official rental gear list. Neither item_kits.json nor item_boxes.json contains a carp or marine tour kit; these presets reuse captured rig types and slot mappings instead.",
+  "references": [
+   "data/item_defs.json",
+   "data/item_samples.json",
+   "data/item_strength.json",
+   "data/rod_rigs.json",
+   "data/rig_mounts.json"
+  ],
+  "carp_basis": "Captured Fortuna Carp 360XH definition 4043 uses rig 24, mount 32 and component positions 100/150/175/200/250/350. The chosen 55LB carp leader is weaker than the 39kg rod and 45kg line.",
+  "marine_basis": "Poseidon Mega Pirk 90340 with the giant silicone jigging rig, reel spin_5274, line braid_40901 and a single Stor Fisk M25-600 with its factory hooks. The chosen 170LB shock leader is weaker than the 88kg rod and 110kg line.",
+  "boat_basis": "ticket_boat_norw_sea_b_120 is the existing five-game-day B-class Norwegian Sea boat ticket, matching the ticket family the map's own boat dock sells (TICKET_BY_PLACE points at ticket_boat_norw_sea_b_72). An A-class ticket would be rejected by the 3/7 vehicle-kind check. Its asset remains tied to the tour entitlement and must be removed when the tour expires."
+ },
+ "tours": {
+  "level_018_moskitnoe": {
+   "rigs": [
+    {
+     "rod_slot": "rod",
+     "rig_type": 24,
+     "rig_name": "rig_BottomHair",
+     "line_slot": "line",
+     "reel_slot": "reel",
+     "mount": 32,
+     "comps": [
+      {
+       "class": 47,
+       "slot": "bell",
+       "pos": 100
+      },
+      {
+       "class": 13,
+       "slot": "leader",
+       "pos": 150
+      },
+      {
+       "class": 57,
+       "slot": "leadcore",
+       "pos": 175
+      },
+      {
+       "class": 29,
+       "slot": "sinker",
+       "pos": 200
+      },
+      {
+       "class": 12,
+       "slot": "hook",
+       "pos": 250
+      },
+      {
+       "class": 27,
+       "slot": "bait",
+       "pos": 350
+      }
+     ]
+    }
+   ],
+   "rental_items": [
+    {
+     "slot": "rod",
+     "item_id": "carp_10047_360XH",
+     "count": 1
+    },
+    {
+     "slot": "reel",
+     "item_id": "spin_5152",
+     "count": 1
+    },
+    {
+     "slot": "line",
+     "item_id": "braid_40890",
+     "count": 1
+    },
+    {
+     "slot": "bell",
+     "item_id": "feeder_bell",
+     "count": 1
+    },
+    {
+     "slot": "leader",
+     "item_id": "br_leader_40198",
+     "count": 1
+    },
+    {
+     "slot": "leadcore",
+     "item_id": "lc_40282",
+     "count": 1
+    },
+    {
+     "slot": "sinker",
+     "item_id": "trisinker_30289",
+     "count": 1
+    },
+    {
+     "slot": "hook",
+     "item_id": "c_hook_20856",
+     "count": 1
+    },
+    {
+     "slot": "bait",
+     "item_id": "boils_op_str15",
+     "count": 1
+    },
+    {
+     "slot": "spare_bait",
+     "item_id": "boils_op_str15",
+     "count": 99
+    }
+   ]
+  },
+  "level_012_north_sea": {
+   "rigs": [
+    {
+     "rod_slot": "rod",
+     "rig_type": 53,
+     "rig_name": "rig_MarineGiganticLureJig",
+     "line_slot": "line",
+     "reel_slot": "reel",
+     "comps": [
+      {
+       "class": 13,
+       "slot": "leader",
+       "pos": 175
+      },
+      {
+       "class": 17,
+       "slot": "lure",
+       "pos": 300
+      }
+     ]
+    }
+   ],
+   "rental_items": [
+    {
+     "slot": "rod",
+     "item_id": "pilkr_10212_90340",
+     "count": 1
+    },
+    {
+     "slot": "reel",
+     "item_id": "spin_5274",
+     "count": 1
+    },
+    {
+     "slot": "line",
+     "item_id": "braid_40901",
+     "count": 1
+    },
+    {
+     "slot": "leader",
+     "item_id": "sh_leader_40818",
+     "count": 1
+    },
+    {
+     "slot": "lure",
+     "item_id": "monojig_2450",
+     "count": 1
+    },
+    {
+     "slot": "boat_ticket_a",
+     "item_id": "ticket_boat_norw_sea_a_120",
+     "count": 1
+    },
+    {
+     "slot": "boat_ticket",
+     "item_id": "ticket_boat_norw_sea_b_120",
+     "count": 1
+    }
+   ]
+  }
+ }
+}

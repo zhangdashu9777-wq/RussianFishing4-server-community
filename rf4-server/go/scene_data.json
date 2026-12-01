@@ -1,0 +1,279 @@
+{
+ "rules": {
+  "enabled": true,
+  "seed": 20261106,
+  "water_temperature": {
+   "normal": 1,
+   "rising": 2,
+   "falling": 3
+  },
+  "water_cycles": {
+   "level_014_carp_lake": {
+    "normal": [
+     5,
+     8
+    ],
+    "rising": [
+     2,
+     4
+    ],
+    "falling": [
+     3,
+     6
+    ]
+   },
+   "level_018_moskitnoe": {
+    "normal": [
+     5,
+     8
+    ],
+    "rising": [
+     2,
+     4
+    ],
+    "falling": [
+     3,
+     6
+    ]
+   },
+   "level_007_grass_lake": {
+    "normal": [
+     5,
+     8
+    ],
+    "rising": [
+     2,
+     4
+    ],
+    "falling": [
+     3,
+     6
+    ]
+   }
+  },
+  "wind_overrides": {
+   "_default": {
+    "typical": [
+     3.6,
+     25.2
+    ],
+    "storm": [
+     28.8,
+     54.0
+    ],
+    "range": [
+     3.6,
+     54.0
+    ],
+    "extreme_chance": 0.2,
+    "jitter": 5.0,
+    "strict_band": true
+   },
+   "level_012_north_sea": {
+    "typical": [
+     14.4,
+     21.6
+    ],
+    "range": [
+     0,
+     82.8
+    ],
+    "extreme_chance": 0.03,
+    "storm": [
+     43.2,
+     82.8
+    ],
+    "jitter": 5.4
+   }
+  },
+  "daily": {
+   "air_jitter": 3.0,
+   "wind_factor": [
+    0.5,
+    1.5
+   ],
+   "weather_types": [
+    "clear",
+    "partly",
+    "pcloudy",
+    "little_rain",
+    "cloudy",
+    "high",
+    "rain",
+    "thunderstorm"
+   ],
+   "weather_weights": [
+    20,
+    10,
+    8,
+    12,
+    18,
+    10,
+    17,
+    5
+   ],
+   "thunder_wind": {
+    "min_mps": 7,
+    "max_mps": 23
+   },
+   "profiles": {
+    "clear": {
+     "icon": 0,
+     "cloud": [
+      0.0,
+      0.12
+     ],
+     "rain": [
+      0.0,
+      0.0
+     ],
+     "thunder": [
+      0.0,
+      0.0
+     ],
+     "fog": [
+      0.0,
+      0.0
+     ]
+    },
+    "partly": {
+     "icon": 1,
+     "cloud": [
+      0.2,
+      0.45
+     ],
+     "rain": [
+      0.0,
+      0.0
+     ],
+     "thunder": [
+      0.0,
+      0.0
+     ],
+     "fog": [
+      0.0,
+      0.04
+     ]
+    },
+    "pcloudy": {
+     "icon": 1,
+     "cloud": [
+      0.25,
+      0.5
+     ],
+     "rain": [
+      0.0,
+      0.0
+     ],
+     "thunder": [
+      0.0,
+      0.0
+     ],
+     "fog": [
+      0.0,
+      0.04
+     ]
+    },
+    "little_rain": {
+     "icon": 3,
+     "cloud": [
+      0.45,
+      0.72
+     ],
+     "rain": [
+      0.22,
+      0.42
+     ],
+     "thunder": [
+      0.0,
+      0.0
+     ],
+     "fog": [
+      0.0,
+      0.1
+     ]
+    },
+    "cloudy": {
+     "icon": 2,
+     "cloud": [
+      0.6,
+      0.9
+     ],
+     "rain": [
+      0.0,
+      0.03
+     ],
+     "thunder": [
+      0.0,
+      0.0
+     ],
+     "fog": [
+      0.0,
+      0.08
+     ]
+    },
+    "high": {
+     "icon": 2,
+     "cloud": [
+      0.3,
+      0.6
+     ],
+     "rain": [
+      0.0,
+      0.0
+     ],
+     "thunder": [
+      0.0,
+      0.0
+     ],
+     "fog": [
+      0.0,
+      0.0
+     ]
+    },
+    "rain": {
+     "icon": 3,
+     "cloud": [
+      0.75,
+      1.0
+     ],
+     "rain": [
+      0.55,
+      0.95
+     ],
+     "thunder": [
+      0.0,
+      0.0
+     ],
+     "fog": [
+      0.15,
+      0.45
+     ]
+    },
+    "thunderstorm": {
+     "icon": 4,
+     "cloud": [
+      0.85,
+      1.0
+     ],
+     "rain": [
+      0.75,
+      1.0
+     ],
+     "thunder": [
+      0.7,
+      1.0
+     ],
+     "fog": [
+      0.3,
+      0.7
+     ]
+    }
+   }
+  },
+  "hourly": {
+   "air_jitter": 1.5,
+   "wind_jitter": 0.2
+  }
+ }
+}
