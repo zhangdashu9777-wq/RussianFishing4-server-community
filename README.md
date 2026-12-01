@@ -1,18 +1,22 @@
-# Russian Fishing 4 社区服务端源码
+# Python 服务端测试支线
 
-这里公开项目自有的服务端源码，供研究钓鱼逻辑、维护代码和运行离线测试。选择下方分支查看源码、第三方声明和本次验证结果。
+本分支公开原 `test-baseline` 在 `ba036dc465cfe0643050ea19ba01d6673f30ad9e` 的服务端业务代码。钓鱼、装备、商店和奖励逻辑位于 `rf4-server/rf4server/`，账号、库存、技能、记录和奖励的持久化逻辑位于 `rf4-server/rf4state/`。
 
-| 分支 | 主要内容 | 原分支版本 |
-| --- | --- | --- |
-| [go支线](https://github.com/zhangdashu9777-wq/RussianFishing4-server-community/tree/go%E6%94%AF%E7%BA%BF) | Go 移植，包括钓组、咬钩、技能、商店及结算逻辑 | `f82ea4c` |
-| [test-baseline](https://github.com/zhangdashu9777-wq/RussianFishing4-server-community/tree/test-baseline) | Python 测试线，包括状态持久化、钓鱼规则、奖励和回归测试 | `ba036dc` |
+## 运行离线测试
 
-两条公开分支均从经过筛选的源码快照开始。公开内容不含游戏客户端、提取的客户端资源、登录替代组件、私有仓库历史或安装包。单独克隆源码无法直接部署整套游戏服务。
+使用 Python 3.12，在本分支根目录执行以下命令。附带的用例只依赖 Python 标准库。
 
-## 贡献与许可
+```sh
+cd rf4-server
+python -B -m unittest discover -s tests
+```
 
-原分支提交署名包括 zhangdashu9777-wq、ruokeai、courver 和 Codex。项目自有源码采用 **BSD Zero Clause（0BSD）**，可自由使用、修改、再分发和商用，下游无需保留署名。第三方材料继续适用各自许可证。[贡献人员与来源](CONTRIBUTORS.md) · [0BSD 全文](LICENSE)
+本次在干净副本中运行 9 个测试文件，**85 项全部通过**。这些用例覆盖咬钩后的技能状态、聊天缓存、搏鱼、鱼护存放时间、钓线损失与装备磨损、协议基础类型、教程地点和体力状态。
 
-## 当前问题
+## 快照范围
 
-Go 比赛排名和部分创建选项仍不完整，Python 有部分配件映射与资格界面行为待验证。两条分支的已知限制、历史验证与本次验证范围见[问题清单](KNOWN_ISSUES.md)。
+共收录 90 个运行模块、9 个测试文件和 8 份配置或数据。源码保留原有目录。公开版的 `rf4proto/wire.py` 保留了业务异常和错误序列化。`data/fish_economy_rules.json` 保留项目的定价规则，移除了外部网站汇编的价格与重量参考表。
+
+原分支的网络启动入口、客户端资源、抓包模板和部署身份文件未收录。部分业务模块依赖完整物品目录、协议布局或历史模板，因此此快照适合源码开发及上述离线测试，不能单独启动完整联机服务。
+
+项目自有部分采用 [0BSD](LICENSE)。搏鱼曲线、体力算法和维修配件兼容表中使用的上游材料保留原 MIT 许可。[第三方声明](THIRD_PARTY.md) · [原分支贡献者](CONTRIBUTORS.md) · [已知问题](KNOWN_ISSUES.md) · [仓库首页](https://github.com/zhangdashu9777-wq/RussianFishing4-server-community)

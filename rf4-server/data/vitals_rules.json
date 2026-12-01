@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "notes": [
+    "服务端本服规则，不是已证实的官方数值；改完保存即热加载，无需重启。",
+    "hunger_loss_per_second：饱食度每秒下降量（1/3600 表示满到空 1 小时，10 分钟约 -16.7%）。",
+    "energy_restore_per_second：静止每秒恢复的体力上限，实际乘 max(energy_restore_hunger_floor, 当前饱食)：吃得饱才回得快。",
+    "activity_cost_max_per_second：3/9 活动强度为 1 时每秒最多扣的体力；普通钓鱼动作约用到 0.2~0.3 强度，跑动接近 1。",
+    "reel_cost_per_second：14/7 摇轮收线每秒额外扣的体力；按收线速度相对常规 1.2 m/s 的比例缩放（最高 3 倍），与 3/9 的活动消耗叠加。",
+    "comfort_loss_per_second：舒适度在低温/高温区内的基础每秒下降量；再加温差惩罚。[20,100]℃ 的当前舒适区不下降。",
+    "comfort_cold_below / comfort_hot_above：低于/高于此摄氏温度开始额外掉舒适。",
+    "comfort_cold_per_degree / comfort_heat_per_degree：每偏离 1 摄氏度的额外每秒下降量。",
+    "temperature_follow_per_second：温度向当前地图气温靠拢的速度（每秒比例，1 表示瞬移）。",
+    "官方参考 2026-10-25：官服 2/2 抓包体温 11.375~15.0 摄氏度、舒适 1.0、饱食约每 15 秒 -0.0017；官方体力几乎恒满，只在剧烈动作后短时下探。",
+    "hunger_loss_requires_energy=true：饱食只为补体力服务，体力满了（1.0）就不掉饱食；改成 false 恢复旧的无条件下降。",
+    "comfort_cold_below=20：温度值（温度计条）只在气温低于 20℃ 时消耗；comfort_hot_above 默认 100，等于关掉高温消耗，要让高温也掉就调到实际温度。",
+    "2026-11-16 调整：体力恢复与两项消耗一起缩到 1/3，饱食消耗速度保持。仅同一饱食度下净变化为原来 1/3，不能据此保证耗尽时间固定变三倍；需按动作强度与补给验收。低温基础改 1/10800、每度额外 0.000015，恒定17℃约121分钟耗尽舒适度。"
+  ],
+  "max_online_gap": 30.0,
+  "hunger_loss_per_second": 0.0002777777777777778,
+  "hunger_loss_requires_energy": true,
+  "energy_restore_per_second": 0.0013333333333333333,
+  "energy_restore_hunger_floor": 0.1,
+  "activity_cost_max_per_second": 0.0026666666666666666,
+  "reel_cost_per_second": 0.0008333333333333334,
+  "comfort_loss_per_second": 9.259259259259259e-05,
+  "comfort_cold_below": 20.0,
+  "comfort_hot_above": 100.0,
+  "comfort_cold_per_degree": 1.5e-05,
+  "comfort_heat_per_degree": 1.5e-05,
+  "temperature_follow_per_second": 0.05
+}

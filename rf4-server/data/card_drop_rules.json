@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "enabled": true,
+  "mapping": "caught_species",
+  "_meta": {
+    "source": "User custom probabilities; species/card/deck mappings come from native card_collection_defs.json",
+    "trigger": "One roll per successfully landed fish GUID; misses also persist",
+    "grade_basis": "market.grade_code for actual catch species/place/weight; rarity does not affect drop chance",
+    "reward": "One independent card of the caught species in personal-profile card storage, awaiting the player's collect or sell choice"
+  },
+  "probabilities": {
+    "ordinary": 0.005,
+    "trophy": 0.75,
+    "super": 1.0
+  }
+}

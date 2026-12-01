@@ -1,0 +1,61 @@
+{
+  "_note": "天气随机生成规则；详见 docs/天气与风-2026-11-06.md。enabled=false 时退回抓包模板平移。",
+  "enabled": true,
+  "seed": 20261106,
+  "water_temperature": {
+    "_note": "0 是“无数据”，客户端对 0 直接隐藏水温；只有下面三张图有水温，其它图保持 0（只显示天气和风力）。",
+    "normal": 1,
+    "rising": 2,
+    "falling": 3
+  },
+  "water_cycles": {
+    "_note": "13 天周期；三段天数在区间内随机但总和固定 13，只有这三张图生效，其它图水温隐藏。",
+    "level_014_carp_lake": {"normal": [5, 8], "rising": [2, 4], "falling": [3, 6]},
+    "level_018_moskitnoe": {"normal": [5, 8], "rising": [2, 4], "falling": [3, 6]},
+    "level_007_grass_lake": {"normal": [5, 8], "rising": [2, 4], "falling": [3, 6]}
+  },
+  "wind_overrides": {
+    "_note": "按地图覆盖风速生成（单位与客户端 WeatherPreset.windSpeed 一致，km/h；UI 显示 m/s 时 ÷3.6）。多数落在 typical，extreme_chance 概率出现大风日并在 storm 区间随机，最终 clamp 到 range。_default 对所有未单独配置的地图生效。",
+    "_default": {
+      "_note": "除挪威海以外的所有地图：正常 1~7 m/s 占 80% 的天，特殊 8~15 m/s 占 20% 的天，硬上限 15 m/s；每张地图按天各自随机抽档，strict_band 保证正常日不超 7、特殊日不低于 8。",
+      "typical": [3.6, 25.2],
+      "storm": [28.8, 54.0],
+      "range": [3.6, 54.0],
+      "extreme_chance": 0.2,
+      "jitter": 5.0,
+      "strict_band": true
+    },
+    "level_012_north_sea": {
+      "_note": "挪威海：客户端把 windSpeed 当 km/h，UI 显示 m/s（÷3.6）。游戏里 0~23 m/s、正常 4~6 m/s、极端 23 m/s，所以内部值全部 ×3.6。",
+      "typical": [14.4, 21.6],
+      "range": [0, 82.8],
+      "extreme_chance": 0.03,
+      "storm": [43.2, 82.8],
+      "jitter": 5.4
+    }
+  },
+  "daily": {
+    "_note": "8 种天气档位对应客户端 weather_preset_* 资源；cloud/rain/thunder/fog 是 DTO201 下发的 0~1 原始强度，0 表示该效果关闭。weights 按顺序对应 types：雷雨 5%。icon 是 8 天预报的天气图标枚举（0..5）。",
+    "air_jitter": 3.0,
+    "wind_factor": [0.5, 1.5],
+    "weather_types": ["clear", "partly", "pcloudy", "little_rain",
+                      "cloudy", "high", "rain", "thunderstorm"],
+    "weather_weights": [20, 10, 8, 12, 18, 10, 17, 5],
+    "thunder_wind": {"_note": "雷雨天风速下限 7 m/s，上限取地图 range 上限（普通图 15、挪威海 23）。", "min_mps": 7, "max_mps": 23},
+    "profiles": {
+      "_note": "数组是当天每个小时的随机区间；thunder 只有雷雨档非 0。",
+      "clear":        {"icon": 0, "cloud": [0.00, 0.12], "rain": [0.00, 0.00], "thunder": [0.00, 0.00], "fog": [0.00, 0.00]},
+      "partly":       {"icon": 1, "cloud": [0.20, 0.45], "rain": [0.00, 0.00], "thunder": [0.00, 0.00], "fog": [0.00, 0.04]},
+      "pcloudy":      {"icon": 1, "cloud": [0.25, 0.50], "rain": [0.00, 0.00], "thunder": [0.00, 0.00], "fog": [0.00, 0.04]},
+      "little_rain":  {"icon": 3, "cloud": [0.45, 0.72], "rain": [0.22, 0.42], "thunder": [0.00, 0.00], "fog": [0.00, 0.10]},
+      "cloudy":       {"icon": 2, "cloud": [0.60, 0.90], "rain": [0.00, 0.03], "thunder": [0.00, 0.00], "fog": [0.00, 0.08]},
+      "high":         {"icon": 2, "cloud": [0.30, 0.60], "rain": [0.00, 0.00], "thunder": [0.00, 0.00], "fog": [0.00, 0.00]},
+      "rain":         {"icon": 3, "cloud": [0.75, 1.00], "rain": [0.55, 0.95], "thunder": [0.00, 0.00], "fog": [0.15, 0.45]},
+      "thunderstorm": {"icon": 4, "cloud": [0.85, 1.00], "rain": [0.75, 1.00], "thunder": [0.70, 1.00], "fog": [0.30, 0.70]}
+    }
+  },
+  "hourly": {
+    "air_jitter": 1.5,
+    "wind_jitter": 0.2
+  }
+}
